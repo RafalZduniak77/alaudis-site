@@ -45,3 +45,12 @@ export const TRADITION_SLIDES: HeroSlide[] = [
   { src: "/hero/gala-logo.jpg", position: "38% 50%", dim: 0 },
   { src: "/hero/gala-scena.jpg", position: "58% 50%", dim: 0 },
 ];
+
+// Strona „Stroiciele” — zdjęcia w kolejności 1, 2, 3, 4, 5
+export const TUNERS_SLIDES: HeroSlide[] = [
+  { src: "/hero/stroiciele-1.jpg", position: "70% 20%", dim: 0.25 },
+  { src: "/hero/stroiciele-2.jpg", position: "55% 10%", dim: 0.2 },
+  { src: "/hero/stroiciele-3.jpg", position: "78% 15%", dim: 0.3 },
+  { src: "/hero/stroiciele-4.jpg", position: "50% 50%", dim: 0.15 },
+  { src: "/hero/stroiciele-5.jpg", position: "62% 30%", dim: 0 },
+];

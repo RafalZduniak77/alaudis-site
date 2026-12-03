@@ -6,8 +6,9 @@
 // Stroicieli dodaje się w panelu: /panel-galerii → Stroiciele.
 // ==========================================================
 
-import Image from "next/image";
 import Footer from "@/components/Footer";
+import HomeHero from "@/components/HomeHero";
+import { TUNERS_SLIDES } from "@/components/heroBanners";
 import ModelPageTopBar from "@/components/ModelPageTopBar";
 import SeoJsonLd from "@/components/SeoJsonLd";
 import { getTuners } from "@/lib/tuners";
@@ -15,8 +16,7 @@ import TunerDirectory from "./TunerDirectory";
 import TunerForm from "./TunerForm";
 import { tunersCopy, type TunerLanguage } from "./copy";
 
-const gold = "inline-flex rounded-full border border-[#d3bd8b] bg-[#d3bd8b] px-8 py-4 text-sm uppercase tracking-[0.22em] text-black transition hover:bg-transparent hover:text-[#d3bd8b]";
-const outline = "inline-flex rounded-full border border-white/35 px-8 py-4 text-sm uppercase tracking-[0.22em] text-white transition hover:border-white hover:bg-white hover:text-black";
+const SCROLL = { pl: "Przewiń w dół", en: "Scroll down", de: "Nach unten scrollen", fr: "Faire défiler vers le bas", es: "Desplácese hacia abajo", it: "Scorri verso il basso" };
 
 export default async function TunersPage({ language }: { language: TunerLanguage }) {
   const copy = tunersCopy[language];
@@ -28,23 +28,17 @@ export default async function TunersPage({ language }: { language: TunerLanguage
       <SeoJsonLd locale={locale} page="stroiciele" />
       <ModelPageTopBar activeLanguage={language} />
 
-      {/* WSTĘP */}
-      <section className="bg-black px-6 pb-24 pt-36 sm:px-10 sm:pt-40 lg:px-16">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
-          <div>
-            <p className="text-xs uppercase tracking-[0.32em] text-[#d3bd8b]">{copy.hero.eyebrow}</p>
-            <h1 className="mt-4 text-4xl font-light text-white sm:text-5xl lg:text-[64px] lg:leading-[1.05]">{copy.hero.title}</h1>
-            <p className="mt-8 max-w-2xl text-lg leading-9 text-white/95">{copy.hero.text}</p>
-            <div className="mt-10 flex flex-wrap gap-4">
-              <a href="#lista" className={gold}>{copy.hero.find}</a>
-              <a href="#zgloszenie" className={outline}>{copy.hero.join}</a>
-            </div>
-          </div>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[32px] border border-white/10">
-            <Image src="/historia/12 Ostateczna regulacja intonacja .jpg" alt={copy.hero.imageAlt} fill priority sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
-          </div>
-        </div>
-      </section>
+      {/* BANER ZE ZMIENIAJĄCYMI SIĘ ZDJĘCIAMI (lista zdjęć: components/heroBanners.ts) */}
+      <HomeHero
+        headingTitle
+        slides={TUNERS_SLIDES}
+        alt={copy.hero.imageAlt}
+        eyebrow={copy.hero.eyebrow}
+        title={[copy.hero.title]}
+        description={copy.hero.text}
+        actions={[{ href: "#lista", label: copy.hero.find }, { href: "#zgloszenie", label: copy.hero.join }]}
+        scroll={SCROLL[locale]}
+      />
 
       {/* LISTA STROICIELI */}
       <section id="lista" className="scroll-mt-20 bg-neutral-950 px-6 py-24 sm:px-10 lg:px-16">
