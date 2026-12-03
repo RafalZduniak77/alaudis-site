@@ -40,38 +40,38 @@ const FOOTER_COPY: Record<
   {
     tagline: string; models: string; configurator: string; company: string;
     finish: string; color: string; accessories: string;
-    about: string; factory: string; tour: string; heritage: string; artists: string; news: string; contact: string;
+    about: string; factory: string; tour: string; tuners: string; heritage: string; artists: string; news: string; contact: string;
   }
 > = {
   PL: {
     tagline: "Polski fortepian koncertowy", models: "Modele", configurator: "Konfigurator", company: "Firma",
     finish: "Wybierz wykończenie", color: "Wybierz kolor", accessories: "Akcesoria",
-    about: "O nas", factory: "Manufaktura", tour: "Zwiedzanie manufaktury", heritage: "Tradycja", artists: "Artyści", news: "Aktualności i prasa", contact: "Kontakt",
+    about: "O nas", factory: "Manufaktura", tour: "Zwiedzanie manufaktury", tuners: "Stroiciele", heritage: "Tradycja", artists: "Artyści", news: "Aktualności i prasa", contact: "Kontakt",
   },
   EN: {
     tagline: "Polish Grand Piano", models: "Models", configurator: "Configurator", company: "Company",
     finish: "Choose finish", color: "Choose color", accessories: "Accessories",
-    about: "About", factory: "Factory", tour: "Factory tour", heritage: "Heritage", artists: "Artists", news: "News & Press", contact: "Contact",
+    about: "About", factory: "Factory", tour: "Factory tour", tuners: "Piano tuners", heritage: "Heritage", artists: "Artists", news: "News & Press", contact: "Contact",
   },
   DE: {
     tagline: "Polnischer Flügel", models: "Modelle", configurator: "Konfigurator", company: "Unternehmen",
     finish: "Oberfläche wählen", color: "Farbe wählen", accessories: "Zubehör",
-    about: "Über uns", factory: "Manufaktur", tour: "Manufakturführung", heritage: "Tradition", artists: "Künstler", news: "Aktuelles & Presse", contact: "Kontakt",
+    about: "Über uns", factory: "Manufaktur", tour: "Manufakturführung", tuners: "Klavierstimmer", heritage: "Tradition", artists: "Künstler", news: "Aktuelles & Presse", contact: "Kontakt",
   },
   FR: {
     tagline: "Piano à queue polonais", models: "Modèles", configurator: "Configurateur", company: "Entreprise",
     finish: "Choisir la finition", color: "Choisir la couleur", accessories: "Accessoires",
-    about: "À propos", factory: "Manufacture", tour: "Visite de la manufacture", heritage: "Tradition", artists: "Artistes", news: "Actualités & presse", contact: "Contact",
+    about: "À propos", factory: "Manufacture", tour: "Visite de la manufacture", tuners: "Accordeurs", heritage: "Tradition", artists: "Artistes", news: "Actualités & presse", contact: "Contact",
   },
   ES: {
     tagline: "Piano de cola de concierto polaco", models: "Modelos", configurator: "Configurador", company: "Empresa",
     finish: "Elegir el acabado", color: "Elegir el color", accessories: "Accesorios",
-    about: "Sobre nosotros", factory: "Manufactura", tour: "Visita a la manufactura", heritage: "Tradición", artists: "Artistas", news: "Actualidad y prensa", contact: "Contacto",
+    about: "Sobre nosotros", factory: "Manufactura", tour: "Visita a la manufactura", tuners: "Afinadores", heritage: "Tradición", artists: "Artistas", news: "Actualidad y prensa", contact: "Contacto",
   },
   IT: {
     tagline: "Pianoforte a coda da concerto polacco", models: "Modelli", configurator: "Configuratore", company: "Azienda",
     finish: "Scegli la finitura", color: "Scegli il colore", accessories: "Accessori",
-    about: "Chi siamo", factory: "Manifattura", tour: "Visita alla manifattura", heritage: "Tradizione", artists: "Artisti", news: "Notizie e stampa", contact: "Contatti",
+    about: "Chi siamo", factory: "Manifattura", tour: "Visita alla manifattura", tuners: "Accordatori", heritage: "Tradizione", artists: "Artisti", news: "Notizie e stampa", contact: "Contatti",
   },
 };
 
@@ -183,6 +183,10 @@ export default function Footer() {
           <div className="mt-8 flex flex-col gap-4 text-[15px] text-white">
             <Link href={`${langPrefix}/zwiedzanie-manufaktury`} className="inline-block transition duration-300 ease-out hover:translate-x-1.5 hover:text-[#d3bd8b] focus-visible:translate-x-1.5 focus-visible:text-[#d3bd8b] motion-reduce:transform-none">
               {copy.tour}
+            </Link>
+
+            <Link href={`${langPrefix}/stroiciele`} className="inline-block transition duration-300 ease-out hover:translate-x-1.5 hover:text-[#d3bd8b] focus-visible:translate-x-1.5 focus-visible:text-[#d3bd8b] motion-reduce:transform-none">
+              {copy.tuners}
             </Link>
 
             <Link href={`${langPrefix}/artysci`} className="inline-block transition duration-300 ease-out hover:translate-x-1.5 hover:text-[#d3bd8b] focus-visible:translate-x-1.5 focus-visible:text-[#d3bd8b] motion-reduce:transform-none">

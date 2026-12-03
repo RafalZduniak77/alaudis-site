@@ -29,6 +29,9 @@ export default defineConfig({
         .defaultOrdering(category.value === "craft" ? [{ field: "_type", direction: "asc" }, { field: "order", direction: "asc" }] : [{ field: "_updatedAt", direction: "desc" }]))),
       S.divider(),
       S.listItem().title("Wideo").child(S.documentList().title("Wideo").filter('_type == "galleryVideo" && coalesce(section, "sound") != "craft"')),
+      S.divider(),
+      // Stroiciele z podstrony /stroiciele: nowy wpis po akceptacji zgłoszenia z formularza.
+      S.listItem().title("Stroiciele").child(S.documentTypeList("tuner").title("Stroiciele").defaultOrdering([{ field: "region", direction: "asc" }, { field: "city", direction: "asc" }])),
     ]) }),
   ],
 });

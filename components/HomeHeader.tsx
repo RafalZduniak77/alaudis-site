@@ -31,7 +31,7 @@ const INSTAGRAM_URL = "https://www.instagram.com/alaudis_piano_factory/";
 const MENU_GROUPS: SeoPage[][] = [
   ["model178", "model214", "model275", "konfigurator", "odkryjModele"],
   ["historia", "rzemioslo", "tradycja", "artysci", "aktualnosci"],
-  ["zwiedzanieManufaktury", "odwiedzAtelier", "dlaArchitektow", "kontakt"],
+  ["zwiedzanieManufaktury", "odwiedzAtelier", "dlaArchitektow", "stroiciele", "kontakt"],
 ];
 
 const fold = (value: string) => value.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ł/g, "l");

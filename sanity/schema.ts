@@ -59,4 +59,22 @@ const video = defineType({
   preview: { select: { title: "title.pl", location: "location", section: "section", media: "poster" }, prepare: ({ title, location, section, media }) => ({ title: title || "Nowy film", subtitle: section === "craft" ? "Film z produkcji" : location ? `Wideo · ${location}` : "Wideo", media }) },
 });
 
-export const gallerySchema = [localizedString, localizedText, album, video];
+// Stroiciel na podstronie /stroiciele. Wpis dodajemy po akceptacji zgłoszenia z formularza.
+// Wartości „region” i „services” muszą zgadzać się z components/tuners/copy.ts.
+const tunerRegions = ["dolnośląskie", "kujawsko-pomorskie", "lubelskie", "lubuskie", "łódzkie", "małopolskie", "mazowieckie", "opolskie", "podkarpackie", "podlaskie", "pomorskie", "śląskie", "świętokrzyskie", "warmińsko-mazurskie", "wielkopolskie", "zachodniopomorskie"];
+const tuner = defineType({
+  name: "tuner", title: "Stroiciel", type: "document",
+  fields: [
+    defineField({ name: "name", title: "Imię i nazwisko", type: "string", validation: rule => rule.required().max(120) }),
+    defineField({ name: "region", title: "Województwo", type: "string", description: "Rejon, w którym stroiciel pojawi się na liście.", options: { list: [...tunerRegions.map(value => ({ title: value, value })), { title: "Poza Polską", value: "abroad" }] }, validation: rule => rule.required() }),
+    defineField({ name: "country", title: "Kraj", type: "string", description: "Tylko dla stroicieli spoza Polski, np. Niemcy.", hidden: ({ document }) => document?.region !== "abroad", validation: rule => rule.max(80).custom((value, context) => context.document?.region === "abroad" && !value ? "Wpisz kraj." : true) }),
+    defineField({ name: "city", title: "Miejscowość", type: "string", description: "Np. Kalisz.", validation: rule => rule.required().max(120) }),
+    defineField({ name: "phone", title: "Telefon", type: "string", description: "Widoczny na stronie, np. +48 600 000 000.", validation: rule => rule.required().max(40) }),
+    defineField({ name: "email", title: "E-mail (opcjonalnie)", type: "string", description: "Jeśli wpiszesz adres, na stronie pojawi się przycisk „Napisz”. Zostaw puste, aby pokazać tylko telefon.", validation: rule => rule.email() }),
+    defineField({ name: "website", title: "Strona www (opcjonalnie)", type: "string", validation: rule => rule.max(200) }),
+    defineField({ name: "services", title: "Zakres usług (opcjonalnie)", type: "array", of: [defineArrayMember({ type: "string" })], options: { list: [{ title: "Strojenie", value: "tuning" }, { title: "Regulacja mechanizmu", value: "regulation" }, { title: "Intonacja", value: "voicing" }, { title: "Naprawy", value: "repairs" }, { title: "Obsługa koncertów", value: "concert" }] } }),
+  ],
+  preview: { select: { title: "name", city: "city", region: "region", country: "country" }, prepare: ({ title, city, region, country }) => ({ title: title || "Nowy stroiciel", subtitle: [city, region === "abroad" ? country || "poza Polską" : region].filter(Boolean).join(" · ") }) },
+});
+
+export const gallerySchema = [localizedString, localizedText, album, video, tuner];

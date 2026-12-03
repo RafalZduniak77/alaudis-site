@@ -448,6 +448,47 @@ const PAGES = {
       },
     },
   },
+  stroiciele: {
+    path: "/stroiciele",
+    copy: {
+      pl: {
+        label: "Stroiciele",
+        title: "Stroiciele fortepianów – sieć stroicieli ALAUDIS w Polsce",
+        description:
+          "Znajdź poleconego stroiciela fortepianów w swoim województwie. Jesteś stroicielem? Zgłoś się i dołącz do sieci stroicieli współpracujących z ALAUDIS.",
+      },
+      en: {
+        label: "Piano tuners",
+        title: "Piano Tuners – the ALAUDIS Tuner Network in Poland",
+        description:
+          "Find a recommended piano tuner in your region of Poland. Are you a tuner? Apply and join the network of tuners working with the ALAUDIS manufactory.",
+      },
+      de: {
+        label: "Klavierstimmer",
+        title: "Klavierstimmer – das ALAUDIS Stimmer-Netzwerk in Polen",
+        description:
+          "Finden Sie einen empfohlenen Klavierstimmer in Ihrer Region. Sie sind Stimmer? Bewerben Sie sich und werden Sie Teil des ALAUDIS Stimmer-Netzwerks.",
+      },
+      fr: {
+        label: "Accordeurs",
+        title: "Accordeurs de pianos – le réseau d’accordeurs ALAUDIS",
+        description:
+          "Trouvez un accordeur de pianos recommandé dans votre région. Vous êtes accordeur ? Postulez et rejoignez le réseau d’accordeurs qui travaillent avec ALAUDIS.",
+      },
+      es: {
+        label: "Afinadores",
+        title: "Afinadores de pianos – la red de afinadores ALAUDIS",
+        description:
+          "Encuentre un afinador de pianos recomendado en su región. ¿Es usted afinador? Envíe su solicitud y únase a la red de afinadores que trabajan con ALAUDIS.",
+      },
+      it: {
+        label: "Accordatori",
+        title: "Accordatori di pianoforti – la rete di accordatori ALAUDIS",
+        description:
+          "Trova un accordatore di pianoforti consigliato nella tua regione. Sei un accordatore? Candidati ed entra nella rete di accordatori che lavorano con ALAUDIS.",
+      },
+    },
+  },
   dlaArchitektow: {
     path: "/dla-architektow",
     copy: {
