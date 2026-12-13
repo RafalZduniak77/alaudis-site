@@ -25,6 +25,7 @@ import { pageMetadata } from "@/lib/seo";
 import HomeHeader from "@/components/HomeHeader";
 import HomeHero from "@/components/HomeHero";
 import Link from "next/link";
+import { AtelierInvitation } from "@/components/presentation/VisitLink";
 import ScrollModelsShowcase from "@/components/ScrollModelsShowcase";
 import Footer from "@/components/Footer";
 import AlaudisStory from "@/components/AlaudisStory";
@@ -52,6 +53,7 @@ export default function Home() {
 
 
       <div className="relative z-0">
+        <AtelierInvitation locale="fr" />
         <ScrollModelsShowcase />
       </div>
 

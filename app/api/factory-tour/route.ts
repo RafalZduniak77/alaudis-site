@@ -58,14 +58,15 @@ export async function POST(request: Request) {
 
   try {
     await sendSiteMail({
+      kind: "factory-tour", attribution: body.attribution,
       fromName: "ALAUDIS — formularz zwiedzania",
       to: process.env.TOUR_EMAIL_TO || TOUR_EMAIL,
       replyTo: { name, address: email },
       subject: `Zgłoszenie na zwiedzanie manufaktury ALAUDIS — ${name}`,
       text: lines.join("\n"),
     });
-  } catch (error) {
-    console.error("factory-tour mail failed", error instanceof Error ? error.message : error);
+  } catch {
+    console.error("factory-tour mail failed");
     return reply(502, { error: "send-failed" });
   }
 

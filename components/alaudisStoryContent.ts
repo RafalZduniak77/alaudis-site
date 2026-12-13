@@ -2,6 +2,15 @@ import type { AlaudisModelId } from "./alaudisModels";
 
 export type StoryLanguage = "PL" | "EN" | "DE" | "FR" | "ES" | "IT";
 
+export const collectionIds = {
+  pl: "modele",
+  en: "models",
+  de: "modelle",
+  fr: "modeles",
+  es: "modelos",
+  it: "modelli",
+} as const;
+
 type BrandStory = {
   collectionId: string;
   collectionLabel: string;
@@ -25,11 +34,11 @@ type BrandStory = {
 
 export const alaudisStoryContent: Record<StoryLanguage, BrandStory> = {
   PL: {
-    collectionId: "modele",
+    collectionId: collectionIds.pl,
     collectionLabel: "Kolekcja Alaudis",
     collectionTitle: ["Trzy skale obecności.", "Jedna filozofia rzemiosła."],
     collectionIntro:
-      "Każdy model Alaudis powstaje jako osobna interpretacja proporcji, charakteru i brzmienia, od wyrafinowanej obecności salonowej po pełną skalę fortepianu koncertowego.",
+      "ALAUDIS to nowy polski fortepian akustyczny, który budujemy ręcznie w Kaliszu. Nazwa pochodzi od łacińskiego słowa „alauda”, czyli „skowronek”. Śpiew tego ptaka zainspirował nas do poszukiwania własnego brzmienia dla każdego z trzech modeli.",
     storyLabel: "Dusza naszej marki",
     title: ["Trzy skowronki.", "Trzy głosy.", "Jedna dusza."],
     origin:
@@ -73,7 +82,7 @@ export const alaudisStoryContent: Record<StoryLanguage, BrandStory> = {
     readStory: "Poznaj historię marki",
   },
   EN: {
-    collectionId: "models",
+    collectionId: collectionIds.en,
     collectionLabel: "Alaudis Collection",
     collectionTitle: ["Three scales of presence.", "One philosophy of craftsmanship."],
     collectionIntro:
@@ -121,7 +130,7 @@ export const alaudisStoryContent: Record<StoryLanguage, BrandStory> = {
     readStory: "Discover our story",
   },
   DE: {
-    collectionId: "modelle",
+    collectionId: collectionIds.de,
     collectionLabel: "Alaudis Kollektion",
     collectionTitle: ["Drei Größen der Präsenz.", "Eine Philosophie des Handwerks."],
     collectionIntro:
@@ -169,7 +178,7 @@ export const alaudisStoryContent: Record<StoryLanguage, BrandStory> = {
     readStory: "Die Geschichte unserer Marke",
   },
   FR: {
-    collectionId: "modeles",
+    collectionId: collectionIds.fr,
     collectionLabel: "Collection Alaudis",
     collectionTitle: ["Trois échelles de présence.", "Une seule philosophie de l’artisanat."],
     collectionIntro:
@@ -217,7 +226,7 @@ export const alaudisStoryContent: Record<StoryLanguage, BrandStory> = {
     readStory: "Découvrir notre histoire",
   },
   ES: {
-    collectionId: "modelos",
+    collectionId: collectionIds.es,
     collectionLabel: "Colección Alaudis",
     collectionTitle: ["Tres escalas de presencia.", "Una sola filosofía artesanal."],
     collectionIntro:
@@ -265,7 +274,7 @@ export const alaudisStoryContent: Record<StoryLanguage, BrandStory> = {
     readStory: "Conozca la historia de la marca",
   },
   IT: {
-    collectionId: "modelli",
+    collectionId: collectionIds.it,
     collectionLabel: "Collezione Alaudis",
     collectionTitle: ["Tre dimensioni della presenza.", "Un’unica filosofia artigianale."],
     collectionIntro:

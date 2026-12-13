@@ -43,9 +43,9 @@ const PAGES = {
     copy: {
       pl: {
         label: "ALAUDIS",
-        title: "ALAUDIS – nowy polski fortepian | Manufaktura w Kaliszu",
+        title: "ALAUDIS – nowy polski fortepian akustyczny z Kalisza",
         description:
-          "ALAUDIS to nowy polski fortepian, ręcznie budowany w Kaliszu. Trzy modele: ONE 178, LEO 214 i koncertowy DREAM 275. Skonfiguruj własny instrument.",
+          "Poznaj trzy modele fortepianów ALAUDIS ręcznie budowanych w Kaliszu. Porównaj ONE 178, LEO 214 i DREAM 275, wybierz wykończenie i zapytaj o wycenę.",
       },
       en: {
         label: "ALAUDIS",
@@ -209,7 +209,7 @@ const PAGES = {
         label: "Historia i rzemiosło",
         title: "Jak powstaje fortepian ALAUDIS – manufaktura i rzemiosło",
         description:
-          "Od sezonowanego drewna po intonację: zobacz, jak w Kaliszu ręcznie powstaje fortepian ALAUDIS. Korpus z klonu, świerkowa płyta rezonansowa, mechanizm Renner.",
+          "Co łączy skowronka i nowy polski fortepian ALAUDIS? Poznaj historię nazwy i zobacz, jak w Kaliszu budujemy instrument, od wyboru drewna po intonację.",
       },
       en: {
         label: "Story and craftsmanship",
@@ -796,7 +796,8 @@ export function rootMetadata(locale: SeoLocale): Metadata {
 export function pageMetadata(locale: SeoLocale, page: SeoPage): Metadata {
   const { title, description } = PAGES[page].copy[locale];
   const url = pageUrl(locale, page);
-  const image = { url: OG_IMAGE, width: 1200, height: 630, alt: title };
+  const preview = MODELS[page]?.preview ?? { url: OG_IMAGE, width: 1200, height: 630 };
+  const image = { ...preview, url: new URL(preview.url, SITE_URL).href, alt: title };
 
   return {
     title,
@@ -821,7 +822,7 @@ export function pageMetadata(locale: SeoLocale, page: SeoPage): Metadata {
       card: "summary_large_image",
       title,
       description,
-      images: [OG_IMAGE],
+      images: [image.url],
     },
   };
 }
@@ -921,10 +922,27 @@ function atelierSchema(locale: SeoLocale) {
 
 // Modele jako produkty. Bez ceny (jest „na zapytanie”) i bez ocen: podajemy tylko to,
 // co jest na stronie modelu. Zdjęcia to te same, które pokazuje strona modelu.
-const MODELS: Partial<Record<SeoPage, { length: number; images: string[] }>> = {
-  model178: { length: 178, images: ["/galeria-home/10.jpg", "/galeria-home/11.jpg", "/galeria-home/12.jpg"] },
-  model214: { length: 214, images: ["/galeria-home/3.jpg", "/galeria-home/5.jpg", "/galeria-home/2.jpg"] },
-  model275: { length: 275, images: ["/galeria-home/3.jpg", "/galeria-home/5.jpg", "/galeria-home/2.jpg"] },
+type ProductDetails = {
+  length: number;
+  images: string[];
+  preview: { url: string; width: number; height: number };
+};
+const MODELS: Partial<Record<SeoPage, ProductDetails>> = {
+  model178: {
+    length: 178,
+    images: ["/galeria-home/10.jpg", "/galeria-home/11.jpg", "/galeria-home/12.jpg"],
+    preview: { url: "/konfigurator/Bialy poliester połysk.png", width: 1536, height: 1024 },
+  },
+  model214: {
+    length: 214,
+    images: ["/galeria-home/3.jpg", "/galeria-home/5.jpg", "/galeria-home/2.jpg"],
+    preview: { url: "/konfigurator/Czarny Poliester połysk-v2-214.png", width: 3000, height: 2000 },
+  },
+  model275: {
+    length: 275,
+    images: ["/galeria-home/3.jpg", "/galeria-home/5.jpg", "/galeria-home/2.jpg"],
+    preview: { url: "/konfigurator/okleina-jablon-indyjska-polysk-275.png", width: 1448, height: 1086 },
+  },
 };
 const PRODUCT_WORDS: Record<SeoLocale, { category: string; length: string }> = {
   pl: { category: "Fortepian", length: "Długość" },

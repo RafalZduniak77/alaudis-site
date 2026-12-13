@@ -52,14 +52,15 @@ export async function POST(request: Request) {
 
   try {
     await sendSiteMail({
+      kind: "configuration", attribution: body.attribution, instrument: model,
       fromName: "ALAUDIS — konfigurator",
       to: process.env.CONFIG_EMAIL_TO || CONFIG_EMAIL_TO,
       replyTo: { name, address: email },
       subject: `Konfiguracja ${model} — ${name}`,
       text: lines.join("\n"),
     });
-  } catch (error) {
-    console.error("configuration mail failed", error instanceof Error ? error.message : error);
+  } catch {
+    console.error("configuration mail failed");
     return reply(502, { error: "send-failed" });
   }
 

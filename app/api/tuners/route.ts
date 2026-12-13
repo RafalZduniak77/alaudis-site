@@ -71,14 +71,15 @@ export async function POST(request: Request) {
 
   try {
     await sendSiteMail({
+      kind: "tuners", attribution: body.attribution,
       fromName: "ALAUDIS — zgłoszenie stroiciela",
       to: process.env.TUNERS_EMAIL_TO || TUNERS_EMAIL,
       replyTo: { name, address: email },
       subject: `Zgłoszenie stroiciela — ${name}, ${city} (${abroad ? country : region})`,
       text: lines.join("\n"),
     });
-  } catch (error) {
-    console.error("tuners mail failed", error instanceof Error ? error.message : error);
+  } catch {
+    console.error("tuners mail failed");
     return reply(502, { error: "send-failed" });
   }
 

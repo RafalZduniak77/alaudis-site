@@ -8,6 +8,8 @@
 // dostępna, otwieramy gotową wiadomość w programie pocztowym.
 // ==========================================================
 
+import { recordAction } from "@/lib/engagement";
+import { getAttribution } from "@/lib/attribution";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { CONFIG_EMAIL_TO } from "./contact";
@@ -121,6 +123,7 @@ export default function SendDialog({ language, model, title, summary, mailSubjec
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          attribution: getAttribution(),
           name: value("name"), email: value("email"), phone: value("phone"), message: value("message"),
           website: value("website"), consent: data.get("consent") === "on",
           title, model, summary, language: language.toLowerCase(),
@@ -132,7 +135,11 @@ export default function SendDialog({ language, model, title, summary, mailSubjec
     }
     if (code === 200) return setStatus("done");
     // Wysyłka ze strony jest włączona, ale się nie powiodła: pokaż błąd.
-    if (code !== 0 && code !== 503 && code !== 404) return setStatus("error");
+    if (code !== 0 && code !== 503 && code !== 404) {
+      recordAction("form_error");
+      return setStatus("error");
+    }
+    recordAction("mail_fallback");
 
     // Brak wysyłki ze strony: gotowa wiadomość w programie pocztowym.
     const contact = [`${copy.name}: ${value("name")}`, `${copy.email}: ${value("email")}`, value("phone") && `${copy.phone}: ${value("phone")}`, value("message") && `\n${value("message")}`].filter(Boolean).join("\n");
@@ -164,7 +171,7 @@ export default function SendDialog({ language, model, title, summary, mailSubjec
             </button>
           </div>
         ) : (
-          <form onSubmit={submit}>
+          <form data-inquiry="configuration" onSubmit={submit}>
             <p className="mt-3 text-sm leading-6 text-white/80">{copy.intro}</p>
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
               <label className="sm:col-span-2">

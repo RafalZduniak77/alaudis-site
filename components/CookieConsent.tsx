@@ -3,19 +3,21 @@
 // ==========================================================
 // ZGODA NA COOKIES - ALAUDIS
 // ==========================================================
-// Baner zgody w stylu strony (PL / EN / DE / FR).
+// Baner we wszystkich wersjach językowych.
 // - Statystyki Vercel (Analytics + Speed Insights) ładują się
 //   dopiero po kliknięciu „Akceptuję”.
 // - Wybór jest zapisywany w przeglądarce (localStorage) i można
 //   go zmienić linkiem „Ustawienia cookies” w stopce.
 // ==========================================================
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { measureLink, measureAttempt } from "@/lib/engagement";
+import { setMeasurement, CONSENT_KEY as STORAGE_KEY } from "@/lib/attribution";
 
-const STORAGE_KEY = "alaudis-consent-v1";
+const CHOICE_BUTTON = "min-h-11 rounded-full border border-[#d3bd8b]/70 px-2 py-1.5 text-xs font-medium text-white transition-colors hover:bg-[#d3bd8b] hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-5 sm:text-[13px]";
 export const OPEN_CONSENT_EVENT = "alaudis:open-consent";
 
 type Choice = "accepted" | "necessary";
@@ -23,52 +25,40 @@ type Locale = "pl" | "en" | "de" | "fr" | "es" | "it";
 
 const copy: Record<
   Locale,
-  { eyebrow: string; title: string; text: string; accept: string; necessary: string; label: string }
+  { text: string; accept: string; necessary: string; label: string }
 > = {
   pl: {
-    eyebrow: "Prywatność",
-    title: "Szanujemy Twoją prywatność",
-    text: "Używamy plików i pamięci przeglądarki niezbędnych do działania strony, na przykład do zapisania Twojej konfiguracji fortepianu. Za Twoją zgodą włączymy też anonimowe statystyki odwiedzin, które pomagają nam ulepszać stronę. Nie używamy reklam ani śledzenia między witrynami.",
+    text: "Za Twoją zgodą anonimowo liczymy wizyty i kliknięcia oraz dołączamy źródło wizyty do zapytania.",
     accept: "Akceptuję",
     necessary: "Tylko niezbędne",
     label: "Zgoda na pliki cookies",
   },
   en: {
-    eyebrow: "Privacy",
-    title: "We respect your privacy",
-    text: "We use browser storage that is necessary for the site to work, for example to save your piano configuration. With your consent we will also enable anonymous visit statistics that help us improve the site. We do not use advertising or cross-site tracking.",
+    text: "With your consent, we count visits and clicks anonymously and include the source of your visit in your enquiry.",
     accept: "Accept",
     necessary: "Necessary only",
     label: "Cookie consent",
   },
   de: {
-    eyebrow: "Datenschutz",
-    title: "Wir respektieren Ihre Privatsphäre",
-    text: "Wir verwenden Browserspeicher, der für den Betrieb der Website notwendig ist, zum Beispiel um Ihre Flügelkonfiguration zu speichern. Mit Ihrer Einwilligung aktivieren wir außerdem anonyme Besuchsstatistiken, die uns helfen, die Website zu verbessern. Wir nutzen weder Werbung noch seitenübergreifendes Tracking.",
+    text: "Mit Ihrer Zustimmung zählen wir Besuche und Klicks anonym und fügen Ihrer Anfrage die Herkunft des Besuchs hinzu.",
     accept: "Akzeptieren",
     necessary: "Nur notwendige",
     label: "Cookie-Einwilligung",
   },
   fr: {
-    eyebrow: "Confidentialité",
-    title: "Nous respectons votre vie privée",
-    text: "Nous utilisons le stockage du navigateur nécessaire au fonctionnement du site, par exemple pour enregistrer la configuration de votre piano. Avec votre accord, nous activerons aussi des statistiques de visite anonymes qui nous aident à améliorer le site. Nous n’utilisons ni publicité ni suivi intersites.",
+    text: "Avec votre accord, nous comptons les visites et les clics de façon anonyme et joignons la source de votre visite à votre demande.",
     accept: "J’accepte",
     necessary: "Nécessaires uniquement",
     label: "Consentement aux cookies",
   },
   es: {
-    eyebrow: "Privacidad",
-    title: "Respetamos su privacidad",
-    text: "Utilizamos el almacenamiento del navegador necesario para que el sitio funcione, por ejemplo, para guardar la configuración de su piano. Con su consentimiento, activaremos también estadísticas de visitas anónimas que nos ayudan a mejorar el sitio. No utilizamos publicidad ni seguimiento entre sitios.",
+    text: "Con su permiso, contamos las visitas y los clics de forma anónima e incluimos el origen de la visita en su consulta.",
     accept: "Aceptar",
     necessary: "Solo las necesarias",
     label: "Consentimiento de cookies",
   },
   it: {
-    eyebrow: "Privacy",
-    title: "Rispettiamo la privacy di chi ci visita",
-    text: "Utilizziamo la memoria del browser necessaria al funzionamento del sito, ad esempio per salvare la configurazione del pianoforte. Previo consenso, attiveremo anche statistiche anonime sulle visite, che ci aiutano a migliorare il sito. Non utilizziamo pubblicità né tracciamento tra siti.",
+    text: "Con il suo consenso contiamo visite e clic in forma anonima e aggiungiamo alla richiesta la provenienza della visita.",
     accept: "Accetto",
     necessary: "Solo i necessari",
     label: "Consenso ai cookie",
@@ -100,8 +90,36 @@ export default function CookieConsent() {
   const [choice, setChoice] = useState<Choice | null>(null);
   const [open, setOpen] = useState(false);
 
+  const hidden = pathname.startsWith("/panel-galerii");
+  const visible = open && !hidden;
+  const banner = useRef<HTMLDivElement>(null);
+  const optedIn = useRef(false);
+
+  // Rezerwujemy rzeczywistą wysokość banera, również po obrocie telefonu
+  // i zmianie rozmiaru tekstu lub języka.
+  useLayoutEffect(() => {
+    const element = banner.current;
+    if (!visible || !element) return;
+    const root = document.documentElement;
+    const measure = () => root.style.setProperty("--consent-height", `${element.offsetHeight}px`);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty("--consent-height");
+    };
+  }, [visible]);
+
+  // Po zmianie trasy lub wycofaniu zgody skrypty mogą nadal być załadowane.
+  const beforeSend = useCallback(<T extends { url: string }>(event: T) => {
+    if (!optedIn.current || window.location.pathname.startsWith("/panel-galerii")) return null;
+    return new URL(event.url, window.location.origin).pathname.startsWith("/panel-galerii") ? null : event;
+  }, []);
+
   useEffect(() => {
     const stored = readChoice();
+    optedIn.current = stored === "accepted";
     // eslint-disable-next-line react-hooks/set-state-in-effect -- odczyt localStorage możliwy tylko po stronie przeglądarki
     setChoice(stored);
     setOpen(stored === null);
@@ -111,62 +129,73 @@ export default function CookieConsent() {
     return () => window.removeEventListener(OPEN_CONSENT_EVENT, reopen);
   }, []);
 
+  useEffect(() => {
+    const sync = (event: StorageEvent) => {
+      if (event.key !== STORAGE_KEY && event.key !== null) return;
+      const next = readChoice();
+      if (next !== "accepted") setMeasurement(false);
+      optedIn.current = next === "accepted";
+      setChoice(next);
+      setOpen(next === null);
+    };
+    window.addEventListener("storage", sync);
+    return () => window.removeEventListener("storage", sync);
+  }, []);
+
+  useEffect(() => {
+    if (choice === null || hidden) return;
+    setMeasurement(choice === "accepted");
+    if (choice !== "accepted") return;
+    document.addEventListener("click", measureLink, true);
+    document.addEventListener("submit", measureAttempt, true);
+    return () => {
+      document.removeEventListener("click", measureLink, true);
+      document.removeEventListener("submit", measureAttempt, true);
+    };
+  }, [choice, hidden]);
+
   const decide = (value: Choice) => {
     try {
       window.localStorage.setItem(STORAGE_KEY, value);
     } catch {
       // Prywatne okno lub zablokowana pamięć: wybór obowiązuje do końca wizyty.
     }
+    optedIn.current = value === "accepted";
     setChoice(value);
     setOpen(false);
   };
 
-  // Na panelu Sanity baner nie jest potrzebny.
-  const hidden = pathname.startsWith("/panel-galerii");
-
   return (
     <>
-      {choice === "accepted" && (
+      {choice === "accepted" && !hidden && (
         <>
-          <Analytics />
-          <SpeedInsights />
+          <Analytics beforeSend={beforeSend} />
+          <SpeedInsights beforeSend={beforeSend} />
         </>
       )}
 
-      {open && !hidden && (
-        <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[100] flex justify-center px-3 pb-3 sm:px-6 sm:pb-5">
-          {/* Podłużny pasek na dole ekranu: tekst po lewej, przyciski obok siebie po prawej. */}
+      {visible && (
+        <div
+          ref={banner}
+          className={`pointer-events-none z-40 flex justify-center px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:px-5 ${pathname.endsWith("/konfigurator") ? "relative" : "sticky bottom-0"}`}
+        >
           <section
             role="dialog"
             aria-modal="false"
             aria-label={text.label}
-            className="cookie-consent pointer-events-auto flex w-full max-w-[1120px] flex-col gap-4 rounded-[22px] border border-white/13 bg-[rgb(8_8_8/0.72)] px-5 py-4 text-white shadow-[0_18px_60px_rgba(0,0,0,0.55)] backdrop-blur-xl backdrop-saturate-150 lg:flex-row lg:items-center lg:gap-8 lg:px-6"
+            className="cookie-consent pointer-events-auto flex w-full max-w-[1120px] flex-col gap-2 rounded-[20px] border border-white/15 bg-[rgb(8_8_8/0.88)] px-3 py-2.5 text-white shadow-[0_12px_42px_rgba(0,0,0,0.5)] backdrop-blur-xl sm:flex-row sm:items-center sm:gap-4 sm:px-5 sm:py-3 lg:gap-8 lg:px-6 lg:py-4"
           >
-            <div className="min-w-0 flex-1">
-              <h2 className="text-[15px] font-medium tracking-[0.01em] text-white">
-                {text.title}
-              </h2>
-              <p className="mt-1 text-[13px] leading-[1.55] text-white/88">
-                {text.text}{" "}
-                <a href={`${locale === "pl" ? "" : `/${locale}`}/polityka-prywatnosci`} className="whitespace-nowrap text-[#d3bd8b] underline-offset-4 hover:underline">
-                  {POLICY_LABEL[locale]}
-                </a>
-              </p>
-            </div>
-
-            <div className="flex shrink-0 flex-col-reverse gap-2 sm:flex-row sm:gap-3">
-              <button
-                type="button"
-                onClick={() => decide("necessary")}
-                className="min-h-11 whitespace-nowrap rounded-full border border-white/35 bg-transparent px-6 py-2.5 text-[11px] uppercase tracking-[0.2em] text-white transition-colors hover:border-white hover:bg-white hover:text-black focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-              >
+            <p className="min-w-0 flex-1 text-[13px] leading-[1.4] text-white/90">
+              {text.text}{" "}
+              <a href={`${locale === "pl" ? "" : `/${locale}`}/polityka-prywatnosci`} className="text-[#e0ca96] underline underline-offset-2">
+                {POLICY_LABEL[locale]}
+              </a>
+            </p>
+            <div className="grid grid-cols-2 gap-2 sm:w-1/2 sm:max-w-[380px] sm:shrink-0">
+              <button type="button" onClick={() => decide("necessary")} className={CHOICE_BUTTON}>
                 {text.necessary}
               </button>
-              <button
-                type="button"
-                onClick={() => decide("accepted")}
-                className="min-h-11 whitespace-nowrap rounded-full border border-[#cfb675] bg-[#cfb675] px-7 py-2.5 text-[11px] uppercase tracking-[0.2em] text-[#080808] transition-colors hover:border-[#dac18a] hover:bg-[#dac18a] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#cfb675]"
-              >
+              <button type="button" onClick={() => decide("accepted")} className={CHOICE_BUTTON}>
                 {text.accept}
               </button>
             </div>

@@ -1,4 +1,6 @@
 import Link from "next/link";
+import VisitLink from "./presentation/VisitLink";
+import type { SeoLocale } from "@/lib/seo";
 import type { AlaudisModelId } from "./alaudisModels";
 import {
   alaudisStoryContent,
@@ -25,12 +27,15 @@ export default function ModelStorySignature({
         <p className="max-w-3xl text-[15px] leading-7 text-white/95">
           {copy.models[model].story}
         </p>
-        <Link
-          href={`${getStoryLanguagePrefix(language)}/historia#alaudis-story`}
-          className="inline-flex min-h-11 shrink-0 items-center py-2 text-[11px] uppercase tracking-[0.18em] text-white/92 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-        >
-          {copy.readStory} <span aria-hidden="true" className="ml-3">→</span>
-        </Link>
+        <div className="flex shrink-0 flex-col items-start lg:items-end">
+          <VisitLink locale={language.toLowerCase() as SeoLocale} model={model} />
+          <Link
+            href={`${getStoryLanguagePrefix(language)}/historia#alaudis-story`}
+            className="inline-flex min-h-11 shrink-0 items-center py-2 text-[11px] uppercase tracking-[0.18em] text-white/92 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+          >
+            {copy.readStory} <span aria-hidden="true" className="ml-3">→</span>
+          </Link>
+        </div>
       </div>
     </aside>
   );

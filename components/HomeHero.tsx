@@ -56,7 +56,7 @@ export default function HomeHero({ alt, eyebrow, title, actions, scroll, descrip
   const Title = headingTitle ? "h1" : "p";
 
   return (
-    <section className={styles.hero}>
+    <section className={styles.hero} data-subpage={headingTitle || undefined}>
       <div className={styles.slides}>
         {slides.map((slide, index) => (
           <div key={slide.src} className={`${styles.slide} ${index === active ? styles.current : ""}`}>
@@ -64,8 +64,8 @@ export default function HomeHero({ alt, eyebrow, title, actions, scroll, descrip
               src={slide.src}
               alt={index === 0 ? alt : ""}
               fill
-              priority={index === 0}
-              sizes="100vw"
+              preload={index === 0}
+              sizes="(orientation: portrait) and (max-resolution: 1.5dppx) 125vh, (orientation: portrait) min(100vh, 640px), 100vw"
               style={{ objectPosition: slide.position }}
               className={styles.photo}
             />}
@@ -85,7 +85,7 @@ export default function HomeHero({ alt, eyebrow, title, actions, scroll, descrip
           {actions.length > 0 && <div className={styles.actions}>
             {actions.map((action) => (
               <Link key={action.href} href={action.href} className={styles.secondary}>
-                {action.label}
+                <span>{action.label}</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" /></svg>
               </Link>
             ))}

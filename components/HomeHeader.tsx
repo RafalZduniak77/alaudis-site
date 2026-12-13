@@ -13,6 +13,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { galleryLocales, galleryPath, type GalleryLocale } from "@/lib/gallery/types";
 import { sitePages, type SeoPage } from "@/lib/seo";
+import { searchSite } from "@/lib/siteSearch";
+import { collectionIds } from "./alaudisStoryContent";
 import styles from "./HomeHeader.module.css";
 
 const copy = {
@@ -33,10 +35,6 @@ const MENU_GROUPS: SeoPage[][] = [
   ["historia", "rzemioslo", "tradycja", "artysci", "aktualnosci"],
   ["zwiedzanieManufaktury", "odwiedzAtelier", "dlaArchitektow", "stroiciele", "kontakt"],
 ];
-
-const fold = (value: string) => value.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ł/g, "l");
-
-type Entry = { href: string; label: string; category: string; haystack: string };
 
 export default function HomeHeader({ locale, variant = "home" }: { locale: GalleryLocale; variant?: "home" | "page" }) {
   const text = copy[locale];
@@ -82,19 +80,18 @@ export default function HomeHeader({ locale, variant = "home" }: { locale: Galle
 
   const pages = useMemo(() => sitePages(locale), [locale]);
   const galleryEntries = useMemo(() => [
-    { href: galleryPath(locale), label: text.gallery, description: text.galleryLabel },
-    { href: `${galleryPath(locale)}?dzial=video`, label: text.sound, description: "" },
+    { page: "gallery" as const, href: galleryPath(locale), label: text.gallery, description: text.galleryLabel },
+    { page: "sound" as const, href: `${galleryPath(locale)}?dzial=video`, label: text.sound, description: "" },
   ], [locale, text]);
   // Everything on the site, listed right away; typing narrows the list.
-  const entries: Entry[] = useMemo(() => {
+  const entries = useMemo(() => {
     const categoryOf = (page: SeoPage) => text.groups[MENU_GROUPS.findIndex(group => group.includes(page))] ?? "ALAUDIS";
     return [
-      ...pages.map(page => ({ href: page.href, label: page.page === "home" ? text.home : page.label, category: categoryOf(page.page), haystack: fold(`${page.label} ${page.title} ${page.description}`) })),
-      ...galleryEntries.map(entry => ({ href: entry.href, label: entry.label, category: text.groups[3], haystack: fold(`${entry.label} ${entry.description} galeria gallery galerie galleria video wideo`) })),
+      ...pages.map(page => ({ ...page, label: page.page === "home" ? text.home : page.label, category: categoryOf(page.page) })),
+      ...galleryEntries.map(entry => ({ ...entry, category: text.groups[3], title: "galeria gallery galerie galleria video wideo" })),
     ];
   }, [pages, galleryEntries, text]);
-  const words = fold(query).split(/\s+/).filter(Boolean);
-  const results = entries.filter(entry => words.every(word => entry.haystack.includes(word)));
+  const results = searchSite(entries, query, locale);
   // 1 wynik · 2–4 wyniki · 5+ wyników (other languages: singular / plural).
   const resultWord = results.length === 1 ? text.resultWords[0] : locale === "pl" && [2, 3, 4].includes(results.length % 10) && ![12, 13, 14].includes(results.length % 100) ? text.resultWords[1] : text.resultWords[2];
 
@@ -110,8 +107,7 @@ export default function HomeHeader({ locale, variant = "home" }: { locale: Galle
   }, [panel]);
 
   const links = [
-    // „Modele” wraca na początek strony głównej.
-    { href: prefix || "/", label: text.models, top: true, active: basePath === "/" || basePath.startsWith("/fortepiany") },
+    { href: `${prefix || "/"}#${collectionIds[locale]}`, label: text.models, active: basePath === "/" || basePath.startsWith("/fortepiany") },
     { href: `${prefix}/historia`, label: text.history, active: basePath.startsWith("/historia") },
     { href: `${prefix}/rzemioslo`, label: text.craft, active: basePath.startsWith("/rzemioslo") },
   ];
@@ -122,8 +118,7 @@ export default function HomeHeader({ locale, variant = "home" }: { locale: Galle
     // Gold marks the section the visitor is in.
     className={`${styles.button} ${link.active ? styles.galleryLink : ""}`}
     aria-current={link.active ? "page" : undefined}
-    // Already on the home page: just glide back to the top.
-    onClick={"top" in link && onHome ? event => { event.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); window.history.replaceState(null, "", link.href); } : undefined}
+    onNavigate={() => setPanel(null)}
   >{link.label}</Link>);
   const menuLinks = (keys: SeoPage[]) => keys.map(key => { const page = pages.find(item => item.page === key); return page ? <li key={key}><Link href={page.href}>{page.label}</Link></li> : null; });
   // Back arrow on subpages: the previous page, or the home page when there is none.
@@ -142,7 +137,10 @@ export default function HomeHeader({ locale, variant = "home" }: { locale: Galle
       </nav>
       {!onHome && backButton(styles.mobileBack)}
 
-      <Link href={prefix || "/"} className={styles.brand} aria-label="ALAUDIS">
+      <Link href={prefix || "/"} className={styles.brand} aria-label="ALAUDIS" onNavigate={() => {
+        setPanel(null);
+        if (onHome) window.scrollTo(0, 0);
+      }}>
         <Image src="/logo-alaudis.png" alt="ALAUDIS" width={77} height={47} priority />
       </Link>
 

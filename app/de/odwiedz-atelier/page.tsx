@@ -14,6 +14,7 @@ import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import Footer from "@/components/Footer";
+import Presentation, { PresentationLink } from "@/components/presentation/Presentation";
 import ModelPageTopBar from "@/components/ModelPageTopBar";
 
 export const metadata = pageMetadata("de", "odwiedzAtelier");
@@ -37,6 +38,9 @@ export default function BesuchenSieDasAtelierPage() {
                 sizes="(min-width: 1024px) 66vw, 100vw"
                 className="object-cover transition duration-[1200ms] ease-out group-hover:scale-[1.04]"
               />
+              <div className="absolute inset-x-4 bottom-4 text-center sm:inset-x-8 sm:bottom-8 sm:text-left">
+                <PresentationLink locale="de" />
+              </div>
             </div>
 
             <div className="group relative overflow-hidden rounded-[28px] border border-white/10 sm:rounded-[36px] aspect-[4/3]">
@@ -183,19 +187,14 @@ export default function BesuchenSieDasAtelierPage() {
               </p>
 
               <div className="mt-auto flex flex-wrap gap-3 pt-8">
-              <Link
-                href="/de/kontakt"
-                className="inline-flex rounded-full border border-white/35 bg-white/10 px-6 py-3 text-[11px] uppercase tracking-[0.22em] text-white transition hover:border-white hover:bg-white hover:text-black"
-              >
-                Privates Gespräch vereinbaren
-              </Link>
-              <Link
-                href="/de/zwiedzanie-manufaktury"
-                className="inline-flex rounded-full border border-[#d3bd8b]/70 px-6 py-3 text-[11px] uppercase tracking-[0.22em] text-[#d3bd8b] transition hover:bg-[#d3bd8b] hover:text-black"
-              >
-                Manufakturführung
-              </Link>
-            </div>
+                <PresentationLink locale="de" />
+                <Link
+                  href="/de/zwiedzanie-manufaktury"
+                  className="inline-flex rounded-full border border-[#d3bd8b]/70 px-6 py-3 text-[11px] uppercase tracking-[0.22em] text-[#d3bd8b] transition hover:bg-[#d3bd8b] hover:text-black"
+                >
+                  Manufakturführung
+                </Link>
+              </div>
             </div>
           </div>
             </div>
@@ -203,34 +202,7 @@ export default function BesuchenSieDasAtelierPage() {
         </div>
       </section>
 
-      <section className="bg-neutral-950 px-6 py-24 text-center sm:px-10 lg:px-16">
-        {/* Podłużna, podświetlana ramka (ten sam styl co kafelki na stronie) */}
-        <div className="mx-auto max-w-5xl rounded-[30px] border border-white/10 bg-white/[0.03] px-8 py-12 sm:px-10 sm:py-14">
-          <p className="text-xs uppercase tracking-[0.32em] text-white/88">
-            Nächster Schritt
-          </p>
-
-          <h2 className="mt-4 text-3xl font-light text-white sm:text-4xl">
-            Beginnen Sie mit einem privaten Gespräch
-          </h2>
-
-          <p className="mx-auto mt-6 max-w-2xl leading-8 text-white">
-            Der beste Beginn eines Atelierbesuchs ist ein kurzer Kontakt,
-            dadurch bereiten wir das Treffen rund um das passende Modell, den
-            Charakter und die Richtung der individuellen Alaudis-Komposition
-            vor.
-          </p>
-
-          <div className="mt-10">
-            <Link
-              href="/de/kontakt"
-              className="inline-flex rounded-full border border-white/35 bg-white/10 px-8 py-4 text-sm uppercase tracking-[0.22em] text-white transition hover:border-white hover:bg-white hover:text-black"
-            >
-              Privates Gespräch vereinbaren
-            </Link>
-          </div>
-        </div>
-      </section>
+      <Presentation locale="de" />
 
       <Footer />
     </main>

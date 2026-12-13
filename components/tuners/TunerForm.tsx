@@ -8,6 +8,8 @@
 // formularz otwiera gotową wiadomość w programie pocztowym (mailto).
 // ==========================================================
 
+import { recordAction } from "@/lib/engagement";
+import { getAttribution } from "@/lib/attribution";
 import { useEffect, useId, useState, type FormEvent } from "react";
 import { ABROAD, SERVICES, TUNERS_EMAIL, VOIVODESHIPS, type TunerLanguage, tunersCopy } from "./copy";
 
@@ -50,6 +52,7 @@ export default function TunerForm({ language }: { language: TunerLanguage }) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          attribution: getAttribution(),
           name: value("name"), phone: value("phone"), email: value("email"), region, city: value("city"),
           country: value("country"), experience: value("experience"), services, website: value("website"),
           message: value("message"), homepage: value("homepage"),
@@ -62,7 +65,11 @@ export default function TunerForm({ language }: { language: TunerLanguage }) {
     }
     if (code === 200) return setStatus("done");
     // Wysyłka ze strony jest włączona, ale się nie powiodła: pokaż błąd.
-    if (code !== 0 && code !== 503 && code !== 404) return setStatus("error");
+    if (code !== 0 && code !== 503 && code !== 404) {
+      recordAction("form_error");
+      return setStatus("error");
+    }
+    recordAction("mail_fallback");
 
     // Brak wysyłki ze strony: gotowa wiadomość w programie pocztowym.
     const lines = [
@@ -102,7 +109,7 @@ export default function TunerForm({ language }: { language: TunerLanguage }) {
   }
 
   return (
-    <form onSubmit={submit} className="rounded-[32px] border border-white/10 bg-white/[0.03] p-6 sm:p-10">
+    <form data-inquiry="tuners" onSubmit={submit} className="rounded-[32px] border border-white/10 bg-white/[0.03] p-6 sm:p-10">
       <div className="grid gap-6 sm:grid-cols-2">
         <label className="sm:col-span-2">
           <span className={label}>{copy.name} *</span>

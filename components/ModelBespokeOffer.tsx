@@ -131,6 +131,7 @@ export default function ModelBespokeOffer({ language, model }: { language: Langu
             {copy.configure}
           </Link>
           <Link
+            data-quote
             href={`${prefix}/kontakt`}
             className="rounded-full border border-white/35 bg-white/10 px-8 py-4 text-center text-sm uppercase tracking-[0.22em] text-white transition hover:border-white hover:bg-white hover:text-black"
           >

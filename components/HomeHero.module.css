@@ -1,4 +1,8 @@
-.hero { position: relative; isolation: isolate; height: 100svh; min-height: 600px; overflow: hidden; background: #000; color: #fff; }
+.hero {
+  --hero-bottom: max(clamp(84px, 13vh, 132px), calc(var(--consent-height, 0px) + 16px));
+  position: relative; isolation: isolate; display: flex; align-items: flex-end;
+  min-height: max(600px, 100svh); overflow: hidden; background: #000; color: #fff;
+}
 .slides, .slide, .shade { position: absolute; inset: 0; }
 .slide { opacity: 0; transition: opacity 1800ms ease; }
 .current { opacity: 1; }
@@ -14,7 +18,7 @@
 .shade::after { content: ""; position: absolute; inset: 0; transition: opacity 1800ms ease; background: linear-gradient(90deg, #000000a8 0%, #00000061 32%, transparent 62%); }
 .shadeSoft::after { opacity: 0; }
 
-.content { position: absolute; inset: auto 0 0; z-index: 2; display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; max-width: 1280px; margin: 0 auto; padding: 0 56px clamp(84px, 13vh, 132px); }
+.content { position: relative; z-index: 2; display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; width: 100%; max-width: 1280px; margin: 0 auto; padding: 116px 56px var(--hero-bottom); }
 .copy { min-width: 0; text-align: left; }
 .eyebrow { display: flex; align-items: center; gap: 18px; margin: 0; color: #e0ca96; font-size: 11px; font-weight: 400; letter-spacing: .46em; text-transform: uppercase; animation: hero-rise 900ms cubic-bezier(.22, 1, .36, 1) both; }
 .eyebrow span { width: 44px; height: 1px; background: #d3bd8b; }
@@ -27,10 +31,10 @@
 .primary:hover { border-color: #d3bd8b; background: #d3bd8b; }
 .secondary { border: 1px solid #ffffff66; background: #0000004d; color: #fff; backdrop-filter: blur(10px); }
 .secondary:hover { border-color: #fff; background: #fff; color: #0a0a0a; }
-.primary svg, .secondary svg { transition: transform 320ms cubic-bezier(.22, 1, .36, 1); }
+.primary svg, .secondary svg { flex: none; transition: transform 320ms cubic-bezier(.22, 1, .36, 1); }
 .primary:hover svg, .secondary:hover svg { transform: translateX(5px); }
 
-.dots { position: absolute; right: 56px; bottom: clamp(84px, 13vh, 132px); display: flex; gap: 14px; padding-bottom: 6px; }
+.dots { position: absolute; right: 56px; bottom: var(--hero-bottom); display: flex; gap: 14px; padding-bottom: 6px; }
 .dot { display: grid; gap: 10px; border: 0; padding: 8px 0; background: none; color: #ffffff80; font-size: 11px; letter-spacing: .2em; text-align: left; cursor: pointer; transition: color 300ms; }
 .dot:hover, .dotCurrent { color: #fff; }
 .dotLine { display: block; width: 44px; height: 1px; overflow: hidden; background: #ffffff40; transition: width 500ms cubic-bezier(.22, 1, .36, 1); }
@@ -48,8 +52,10 @@
 @keyframes hero-scroll { 0%, 100% { transform: scaleY(.35); opacity: .5; } 50% { transform: scaleY(1); opacity: 1; } }
 
 @media (max-width: 1000px) {
-  .content { padding-inline: 28px; }
-  .dots { right: 28px; bottom: 34px; }
+  .hero { min-height: 100svh; }
+  .content { flex-direction: column; align-items: stretch; gap: 16px; padding: 104px 28px max(34px, calc(var(--consent-height, 0px) + 12px)); }
+  .dots { position: static; align-self: flex-end; }
+  .title { white-space: normal; }
   .scroll { display: none; }
 }
 @media (max-width: 640px) {
@@ -57,19 +63,31 @@
   .shade { background:
     linear-gradient(180deg, #000000cc 0%, #00000040 26%, transparent 44%),
     linear-gradient(0deg, #000 0%, #000000d1 26%, #00000059 52%, transparent 72%); }
-  .content { flex-direction: column; align-items: stretch; gap: 26px; padding: 0 20px 76px; }
+  .content { padding: 140px 20px max(76px, calc(var(--consent-height, 0px) + 10px)); }
+  /* The two-row header already adds a 32px spacer on model and editorial pages. */
+  .hero[data-subpage] { min-height: calc(100svh - 32px); }
+  .hero[data-subpage] .content { padding-top: 108px; }
   .eyebrow { gap: 12px; font-size: 10px; letter-spacing: .34em; }
-  .eyebrow span { width: 28px; }
-  .title { margin-top: 18px; white-space: normal; font-size: clamp(34px, 11vw, 48px); line-height: 1.02; }
-  .description { margin-top: 14px; font-size: 13.5px; line-height: 1.65; }
-  .actions { flex-direction: column; gap: 10px; margin-top: 26px; }
-  .primary, .secondary { justify-content: space-between; padding: 16px 22px; font-size: 11px; letter-spacing: .2em; }
-  .dots { position: static; gap: 10px; padding: 0; }
+  .eyebrow span { flex: none; width: 28px; }
+  .title { margin-top: 18px; font-size: clamp(29px, 9.2vw, 48px); line-height: 1.04; text-wrap: balance; }
+  .description { margin-top: 14px; font-size: 13.5px; line-height: 1.55; }
+  .actions { flex-direction: column; flex-wrap: nowrap; gap: 10px; margin-top: 22px; }
+  .primary, .secondary { min-height: 46px; justify-content: space-between; gap: 10px; padding: 12px 18px; font-size: 11px; letter-spacing: .14em; white-space: normal; text-wrap: balance; }
+  .dots { align-self: flex-start; gap: 10px; padding: 0; }
   .dotLine { width: 30px; }
   .dotCurrent .dotLine { width: 56px; }
   .scroll { display: grid; bottom: 16px; }
   .scroll span { height: 16px; }
 }
+@media (max-width: 375px), (max-width: 1000px) and (max-height: 680px) {
+  .content { gap: 8px; }
+  .eyebrow { letter-spacing: .2em; }
+  .title { margin-top: 10px; }
+  .description { margin-top: 10px; line-height: 1.4; }
+  .actions { gap: 8px; margin-top: 14px; }
+  .primary, .secondary { min-height: 44px; padding: 10px 14px; font-size: 10.5px; letter-spacing: .1em; }
+}
+:global(body:has(.cookie-consent)) .scroll { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .slide { transition: none; }
   .current .photo, .eyebrow, .title span, .description, .actions, .scroll span, .dotCurrent .dotLine i { animation: none; }

@@ -8,6 +8,8 @@
 // formularz otwiera gotową wiadomość w programie pocztowym (mailto).
 // ==========================================================
 
+import { recordAction } from "@/lib/engagement";
+import { getAttribution } from "@/lib/attribution";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { TOUR_EMAIL, type TourLanguage, tourCopy } from "./copy";
 
@@ -41,6 +43,7 @@ export default function FactoryTourForm({ language }: { language: TourLanguage }
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          attribution: getAttribution(),
           name: value("name"), email: value("email"), phone: value("phone"), people: value("people"),
           date: value("date"), altDate: value("altDate"), tourLanguage: value("tourLanguage"),
           message: value("message"), website: value("website"), consent: data.get("consent") === "on", language,
@@ -52,7 +55,11 @@ export default function FactoryTourForm({ language }: { language: TourLanguage }
     }
     if (code === 200) return setStatus("done");
     // Wysyłka ze strony jest włączona, ale się nie powiodła: pokaż błąd.
-    if (code !== 0 && code !== 503 && code !== 404) return setStatus("error");
+    if (code !== 0 && code !== 503 && code !== 404) {
+      recordAction("form_error");
+      return setStatus("error");
+    }
+    recordAction("mail_fallback");
 
     // Brak wysyłki ze strony: gotowa wiadomość w programie pocztowym.
     const lines = [
@@ -88,7 +95,7 @@ export default function FactoryTourForm({ language }: { language: TourLanguage }
   }
 
   return (
-    <form ref={form} onSubmit={submit} className="rounded-[32px] border border-white/10 bg-white/[0.03] p-6 sm:p-10">
+    <form data-inquiry="factory-tour" ref={form} onSubmit={submit} className="rounded-[32px] border border-white/10 bg-white/[0.03] p-6 sm:p-10">
       <div className="grid gap-6 sm:grid-cols-2">
         <label className="sm:col-span-2">
           <span className={label}>{copy.name} *</span>

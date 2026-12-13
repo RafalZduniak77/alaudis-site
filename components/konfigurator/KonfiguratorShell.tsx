@@ -27,7 +27,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
-import { getAlaudisModelName } from "@/components/alaudisModels";
+import { recordAction } from "@/lib/engagement";
+import { ALAUDIS_MODEL_IDS, getAlaudisModelName } from "@/components/alaudisModels";
 import ConfiguratorPanel from "./ConfiguratorPanel";
 import PreviewPanel from "./PreviewPanel";
 import SendDialog from "./SendDialog";
@@ -527,11 +528,11 @@ const START_FINISH: Record<ConfiguratorModel, string> = {
 const SAVED_KEY = "alaudis-config";
 
 // Odczyt zapisanej konfiguracji. Zwraca tylko opcje, które nadal są w ofercie.
-function readSavedConfiguration(): { title: string; config: SelectedState } | null {
+function readSavedConfiguration(): { model?: ConfiguratorModel; title: string; config: SelectedState } | null {
   try {
     const raw = localStorage.getItem(SAVED_KEY);
     if (!raw) return null;
-    const saved = JSON.parse(raw) as { title?: unknown; config?: Partial<SelectedState> };
+    const saved = JSON.parse(raw) as { model?: unknown; title?: unknown; config?: Partial<SelectedState> };
     const config = saved?.config;
     if (!config || typeof config !== "object") return null;
 
@@ -549,6 +550,7 @@ function readSavedConfiguration(): { title: string; config: SelectedState } | nu
     };
 
     return {
+      model: ALAUDIS_MODEL_IDS.find(id => getAlaudisModelName(id) === saved.model),
       title: typeof saved.title === "string" ? saved.title.slice(0, 200) : "",
       config: {
         obudowa:
@@ -574,7 +576,9 @@ export default function KonfiguratorShell() {
   // --------------------------------------------------------
   // MODEL KONFIGURATORA Z ADRESU
   // --------------------------------------------------------
-  const configuratorModel = normalizeConfiguratorModel(searchParams.get("model"));
+  const requestedModel = searchParams.get("model");
+  const [restoredModel, setRestoredModel] = useState<ConfiguratorModel | null>(null);
+  const configuratorModel = normalizeConfiguratorModel(requestedModel ?? restoredModel);
   const modelName = getAlaudisModelName(configuratorModel);
 
   // --------------------------------------------------------
@@ -610,9 +614,14 @@ export default function KonfiguratorShell() {
   // na stronę przywracamy go, o ile zapisane opcje nadal istnieją w ofercie.
   useEffect(() => {
     const saved = readSavedConfiguration();
-    if (!saved) return;
+    const explicit = new URLSearchParams(location.search).get("model");
+    if (!saved || (explicit && saved.model && explicit !== saved.model)) return;
     // Czekamy na koniec pierwszego renderu, żeby strona z serwera i z przeglądarki były zgodne.
     const frame = requestAnimationFrame(() => {
+      if (!explicit && saved.model) {
+        setRestoredModel(saved.model);
+        setFinishModel(saved.model);
+      }
       setSelected(saved.config);
       setOfferTitle(saved.title);
       setPreviewOption(saved.config.obudowa);
@@ -768,7 +777,10 @@ export default function KonfiguratorShell() {
   // --------------------------------------------------------
   // Otwiera okno z danymi kontaktowymi; wysyłkę wykonuje strona (SendDialog).
   const [sendOpen, setSendOpen] = useState(false);
-  const handleSend = () => setSendOpen(true);
+  const handleSend = () => {
+    recordAction("configuration_open");
+    setSendOpen(true);
+  };
   const closeSend = useCallback(() => setSendOpen(false), []);
   const sendTitle = offerTitle.trim() || `${modelName} - ${labels.configTitleFallback}`;
 
@@ -1035,7 +1047,7 @@ export default function KonfiguratorShell() {
   // RENDER
   // --------------------------------------------------------
   return (
-    <main className="h-dvh overflow-hidden bg-black text-white">
+    <main data-model={configuratorModel} className="h-dvh overflow-hidden bg-black text-white">
       <section className="configurator-layout relative grid h-full grid-rows-[auto_minmax(0,1fr)] overflow-hidden lg:block">
         <PreviewPanel imageSrc={previewImage} />
 

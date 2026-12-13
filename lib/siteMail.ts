@@ -1,5 +1,7 @@
 import "server-only";
 import nodemailer from "nodemailer";
+import { cleanAttribution } from "./attribution";
+import { inquiryRecord, type InquiryKind } from "./inquiry";
 
 // ==========================================================
 // WYSYŁKA WIADOMOŚCI ZE STRONY (formularze)
@@ -26,7 +28,7 @@ export function reply(status: number, body: Record<string, unknown>) {
 
 // Prosta ochrona przed zalewaniem skrzynki z jednego adresu (osobny licznik dla każdego formularza).
 const recent = new Map<string, number[]>();
-export function tooMany(form: string, request: Request) {
+export function tooMany(form: string, request: Request, limit = 5) {
   const ip = (request.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "unknown";
   const key = `${form}:${ip}`;
   const now = Date.now();
@@ -37,7 +39,7 @@ export function tooMany(form: string, request: Request) {
     for (const [entry, times] of recent) if (times.every((time) => now - time >= 10 * 60 * 1000)) recent.delete(entry);
   }
   recent.set(key, hits);
-  return hits.length > 5;
+  return hits.length > limit;
 }
 
 // Zgłoszenie musi przyjść z formularza na naszej stronie (JSON), nie z obcej witryny.
@@ -68,6 +70,7 @@ export const mailConfigured = () => Boolean(process.env.SMTP_USER && process.env
 // Wysyła zwykłą wiadomość tekstową ze skrzynki ALAUDIS. Odpowiedź trafia do klienta (replyTo).
 export async function sendSiteMail(message: {
   fromName: string; to: string; cc?: string; replyTo: { name: string; address: string }; subject: string; text: string;
+  kind: InquiryKind; instrument?: string; attribution: unknown;
 }) {
   const user = process.env.SMTP_USER as string;
   const port = Number(process.env.SMTP_PORT || 465);
@@ -79,12 +82,21 @@ export async function sendSiteMail(message: {
     connectionTimeout: 10000,
     socketTimeout: 15000,
   });
-  await transport.sendMail({
+  const entry = cleanAttribution(message.attribution);
+  const record = inquiryRecord(message.kind, message.instrument, entry);
+  const result = await transport.sendMail({
     from: { name: message.fromName, address: user },
     to: message.to,
     cc: message.cc,
     replyTo: message.replyTo,
     subject: message.subject,
-    text: message.text,
+    text: message.text + "\n\n--- ALAUDIS ---\n" + record.footer,
+    headers: record.headers,
   });
+  if (!result.accepted.length) throw new Error("SMTP did not accept the message");
+  if (entry) {
+    console.info("alaudis.inquiry", JSON.stringify({
+      event: "smtp_accepted", kind: message.kind, model: record.model, ...entry,
+    }));
+  }
 }

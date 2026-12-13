@@ -26,7 +26,7 @@ export default function AlaudisStory({
         id={copy.collectionId}
         lang={language.toLowerCase()}
         aria-labelledby={`${copy.collectionId}-title`}
-        className="relative z-20 scroll-mt-24 bg-gradient-to-b from-[#111] to-black px-3 py-10 sm:px-6 sm:py-14"
+        className="relative z-20 scroll-mt-32 bg-gradient-to-b from-[#111] to-black px-3 py-10 sm:scroll-mt-24 sm:px-6 sm:py-14"
       >
         {/* Jasny panel na ciemnej stronie */}
         <div className="mx-auto max-w-[1520px] rounded-[32px] bg-[#f4f1ea] px-5 py-14 shadow-[0_40px_120px_rgba(0,0,0,0.55)] sm:rounded-[44px] sm:px-10 sm:py-20 lg:px-16">

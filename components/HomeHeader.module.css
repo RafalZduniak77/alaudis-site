@@ -87,6 +87,11 @@
   .languageMenu { min-width: 130px; top: calc(100% + 8px); }
 }
 @media (width < 375px) { .mobileNav .button { font-size: 9px; letter-spacing: .08em; } }
+/* Na wąskim telefonie umieść lupkę po lewej, obok strzałki powrotu. */
+@media (width < 400px) {
+  .tools > button:first-child { position: absolute; top: 20px; left: 16px; }
+  .page .tools > button:first-child { left: 60px; }
+}
 @media (pointer: coarse) { .button { min-height: 44px; } }
 @media (prefers-reduced-motion: reduce) { .header *, .header *::before { transition: none !important; } }
 

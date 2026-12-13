@@ -12,6 +12,7 @@ import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import Footer from "@/components/Footer";
+import VisitLink from "@/components/presentation/VisitLink";
 import ModelPageTopBar from "@/components/ModelPageTopBar";
 
 // ==========================================================
@@ -120,10 +121,11 @@ export default function KontaktPage() {
         {/* Jasny panel na ciemnej stronie */}
         <div className="mx-auto max-w-[1520px] rounded-[32px] bg-[#f4f1ea] px-4 py-8 shadow-[0_40px_120px_rgba(0,0,0,0.55)] sm:rounded-[44px] sm:px-10 sm:py-10 lg:px-16">
         <div className="mx-auto max-w-7xl">
-          <div className="mb-6">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
             <h1 className="text-xs font-normal uppercase tracking-[0.32em] text-[#8a6d35]">
               Equipo de contacto
             </h1>
+            <VisitLink locale="es" light />
           </div>
 
           <div className="grid gap-5 lg:grid-cols-2 lg:gap-6">

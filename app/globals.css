@@ -191,6 +191,17 @@ body {
   }
 }
 
+/* Keep the offer menu and the privacy choices in separate rows. */
+body:has(.cookie-consent) main:has(> .configurator-layout) {
+  height: max(360px, calc(100dvh - var(--consent-height, 0px)));
+}
+
+@media (width < 640px), (640px <= width < 1024px) and (height >= 600px) {
+  body:has(.cookie-consent) .configurator-preview > div {
+    max-height: clamp(72px, calc(100dvh - var(--consent-height, 0px) - 388px), 30svh);
+  }
+}
+
 /* Keep both the photo and options usable when a phone is held sideways. */
 @media (640px <= width < 1024px) and (height < 600px) {
   .configurator-layout {
