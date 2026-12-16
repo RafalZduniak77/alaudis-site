@@ -4,7 +4,7 @@ import { getCliClient } from "sanity/cli";
 import { galleryApiVersion, galleryProjectId } from "../lib/gallery/config";
 
 type Localized = { pl: string; en?: string; de?: string; fr?: string; es?: string; it?: string };
-type VideoSpec = { id: string; filename: string; title: Localized; description?: Localized; alt: Localized; location?: string; date?: string; author?: string; duration?: number; order?: number };
+type VideoSpec = { id: string; filename: string; title: Localized; description?: Localized; alt: Localized; location?: string; date?: string; author?: string; duration?: number; order?: number; section?: "sound" | "craft" };
 
 // Usage: npm run cms:video -- --spec scripts/videos/<name>.json --file film.mp4 --poster kadr.jpg [--production]
 // Text-only update of an imported film: npm run cms:video -- --spec scripts/videos/<name>.json --update [--production]
@@ -32,6 +32,7 @@ async function main() {
     ...(spec.author && { author: spec.author }),
     ...(spec.duration && { duration: spec.duration }),
     ...(spec.order && { order: spec.order }),
+    ...(spec.section && { section: spec.section }),
   };
   if (unpublish) {
     const doc = await client.getDocument(spec.id);

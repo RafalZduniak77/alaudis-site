@@ -238,7 +238,8 @@ export async function GalleryVideoPage({ locale, params }: { locale: GalleryLoca
         <Link href={sectionHref} prefetch={false}>{craft ? text.craft : text.films}</Link>
       </nav>
       <div className={`${styles.filmPlayer} ${portrait ? styles.filmPortrait : ""}`} style={{ aspectRatio: `${video.cover.width} / ${video.cover.height}` }}>
-        <video controls playsInline preload="metadata" poster={photoUrl(video.cover, 1920, 85)} aria-label={title}>
+        {/* Filmy z produkcji startują wyciszone, tak jak na stronie Rzemiosło; dźwięk można włączyć w odtwarzaczu. */}
+        <video controls playsInline muted={craft} preload="metadata" poster={photoUrl(video.cover, 1920, 85)} aria-label={title}>
           <source src={video.video.url} type={video.video.mimeType} />
         </video>
       </div>
