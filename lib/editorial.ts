@@ -46,6 +46,8 @@ const PRESS = {
     es: "https://onlinepianoatlas.com/magazine/alaudis/es/",
     it: "https://onlinepianoatlas.com/magazine/alaudis/it/",
   },
+  uep:
+    "https://ue.poznan.pl/aktualnosci/koncert-fortepianowy-e-moll-op-11-fryderyka-chopina-w-wykonaniu-antoniny-waliszewskiej/",
   kaliszOnline:
     "https://www.kaliszonline.pl/2026/11/kalisz-znow-ma-wlasny-fortepian-alaudis-one-zachwycil-leszka-mozdzera/",
   naszeMiasto:
@@ -69,6 +71,12 @@ export const editorial: Record<EditorialPageKey, Record<SeoLocale, Editorial>> =
         {
           heading: "Wydarzenia",
           items: [
+            {
+              meta: "10 grudnia 2026 · Poznań",
+              title: "Koncert e-moll Chopina na fortepianie Alaudis",
+              text: "W auli Uniwersytetu Ekonomicznego w Poznaniu osiemnastoletnia pianistka Antonina Maria Waliszewska wykonała na fortepianie Alaudis Koncert fortepianowy e-moll op. 11 Fryderyka Chopina. Towarzyszył jej Fotià Quartet, poznański kwartet smyczkowy założony przez studentki Akademii Muzycznej: Julia Kościukiewicz, Zuzanna Przystałowska, Maja Grzegorczyk i Małgorzata Kluska. Koncert zorganizowano we współpracy z Fundacją UEP i Uniwersytetem Trzeciego Wieku „Erga Omnes”.",
+              link: { href: "/galeria/antonina-waliszewska-koncert-chopina-uep-poznan", label: "Zobacz zdjęcia z koncertu" },
+            },
             {
               meta: "4 grudnia 2026 · Kalisz",
               title: "Zwiedzanie pracowni, w której powstał Alaudis",
@@ -101,6 +109,11 @@ export const editorial: Record<EditorialPageKey, Record<SeoLocale, Editorial>> =
               meta: "Online Piano Atlas",
               title: "„Nowa marka fortepianów? Na tym rynku? Tak, naprawdę!”",
               link: { href: PRESS.pianoAtlas.pl, label: "Czytaj artykuł" },
+            },
+            {
+              meta: "Uniwersytet Ekonomiczny w Poznaniu",
+              title: "„Koncert fortepianowy e-moll op. 11 Fryderyka Chopina w wykonaniu Antoniny Waliszewskiej”",
+              link: { href: PRESS.uep, label: "Czytaj artykuł" },
             },
             {
               meta: "KaliszOnline",
@@ -142,6 +155,12 @@ export const editorial: Record<EditorialPageKey, Record<SeoLocale, Editorial>> =
           heading: "Events",
           items: [
             {
+              meta: "10 December 2026 · Poznań",
+              title: "Chopin’s E minor Concerto on an Alaudis grand piano",
+              text: "In the hall of the Poznań University of Economics and Business, the eighteen-year-old pianist Antonina Maria Waliszewska performed Fryderyk Chopin’s Piano Concerto in E minor, Op. 11 on an Alaudis grand piano. She was accompanied by the Fotià Quartet, a Poznań string quartet founded by students of the Academy of Music: Julia Kościukiewicz, Zuzanna Przystałowska, Maja Grzegorczyk and Małgorzata Kluska. The concert was organised in cooperation with the university’s foundation and its “Erga Omnes” University of the Third Age.",
+              link: { href: "/galeria/antonina-waliszewska-koncert-chopina-uep-poznan", label: "See the concert photographs" },
+            },
+            {
               meta: "4 December 2026 · Kalisz",
               title: "A visit to the workshop where Alaudis was built",
               text: "On Friday at 12:00 the Kalisz Tourist Information Centre invites visitors to the SAP Renovation workshop at Obozowa 18. Guests will see how historic pianos are restored and what an instrument looks like from the inside. Admission is free.",
@@ -173,6 +192,11 @@ export const editorial: Record<EditorialPageKey, Record<SeoLocale, Editorial>> =
               meta: "Online Piano Atlas",
               title: "“A New Piano Brand? In This Market? Yes, Really!”",
               link: { href: PRESS.pianoAtlas.en, label: "Read the article" },
+            },
+            {
+              meta: "Poznań University of Economics and Business · in Polish",
+              title: "“Fryderyk Chopin’s Piano Concerto in E minor, Op. 11 performed by Antonina Waliszewska”",
+              link: { href: PRESS.uep, label: "Read the article" },
             },
             {
               meta: "KaliszOnline · in Polish",
@@ -214,6 +238,12 @@ export const editorial: Record<EditorialPageKey, Record<SeoLocale, Editorial>> =
           heading: "Veranstaltungen",
           items: [
             {
+              meta: "10. Dezember 2026 · Poznań",
+              title: "Chopins Klavierkonzert e-Moll auf einem Alaudis Flügel",
+              text: "In der Aula der Wirtschaftsuniversität Poznań spielte die achtzehnjährige Pianistin Antonina Maria Waliszewska das Klavierkonzert e-Moll op. 11 von Fryderyk Chopin auf einem Alaudis Flügel. Begleitet wurde sie vom Fotià Quartet, einem von Studentinnen der Musikakademie gegründeten Streichquartett aus Poznań: Julia Kościukiewicz, Zuzanna Przystałowska, Maja Grzegorczyk und Małgorzata Kluska. Das Konzert fand in Zusammenarbeit mit der Stiftung der Universität und der Universität des dritten Lebensalters „Erga Omnes“ statt.",
+              link: { href: "/galeria/antonina-waliszewska-koncert-chopina-uep-poznan", label: "Fotos vom Konzert ansehen" },
+            },
+            {
               meta: "4. Dezember 2026 · Kalisz",
               title: "Besuch der Werkstatt, in der Alaudis entstand",
               text: "Am Freitag um 12:00 Uhr lädt die Touristeninformation Kalisz in die Werkstatt von SAP Renovation in der Obozowa 18 ein. Die Gäste sehen, wie historische Flügel restauriert werden und wie ein Instrument von innen aussieht. Die Teilnahme ist kostenlos.",
@@ -245,6 +275,11 @@ export const editorial: Record<EditorialPageKey, Record<SeoLocale, Editorial>> =
               meta: "Online Piano Atlas",
               title: "„Eine neue Klaviermarke? In diesem Markt? Ja, wirklich!“",
               link: { href: PRESS.pianoAtlas.de, label: "Artikel lesen" },
+            },
+            {
+              meta: "Wirtschaftsuniversität Poznań · auf Polnisch",
+              title: "„Klavierkonzert e-Moll op. 11 von Fryderyk Chopin, gespielt von Antonina Waliszewska“",
+              link: { href: PRESS.uep, label: "Artikel lesen" },
             },
             {
               meta: "KaliszOnline · auf Polnisch",
@@ -286,6 +321,12 @@ export const editorial: Record<EditorialPageKey, Record<SeoLocale, Editorial>> =
           heading: "Événements",
           items: [
             {
+              meta: "10 décembre 2026 · Poznań",
+              title: "Le Concerto en mi mineur de Chopin sur un piano Alaudis",
+              text: "Dans l’aula de l’Université d’économie et de commerce de Poznań, la pianiste de dix-huit ans Antonina Maria Waliszewska a interprété le Concerto pour piano en mi mineur op. 11 de Frédéric Chopin sur un piano à queue Alaudis. Elle était accompagnée par le Fotià Quartet, un quatuor à cordes de Poznań fondé par des étudiantes de l’Académie de musique : Julia Kościukiewicz, Zuzanna Przystałowska, Maja Grzegorczyk et Małgorzata Kluska. Le concert a été organisé en collaboration avec la fondation de l’université et son Université du troisième âge « Erga Omnes ».",
+              link: { href: "/galeria/antonina-waliszewska-koncert-chopina-uep-poznan", label: "Voir les photos du concert" },
+            },
+            {
               meta: "4 décembre 2026 · Kalisz",
               title: "Visite de l’atelier où est né Alaudis",
               text: "Vendredi à 12 h, l’Office de tourisme de Kalisz invite le public dans l’atelier SAP Renovation, rue Obozowa 18. Les visiteurs verront comment on restaure les pianos anciens et à quoi ressemble un instrument de l’intérieur. L’entrée est gratuite.",
@@ -317,6 +358,11 @@ export const editorial: Record<EditorialPageKey, Record<SeoLocale, Editorial>> =
               meta: "Online Piano Atlas",
               title: "« Une nouvelle marque de piano ? Dans ce marché ? Oui, vraiment ! »",
               link: { href: PRESS.pianoAtlas.fr, label: "Lire l’article" },
+            },
+            {
+              meta: "Université d’économie et de commerce de Poznań · en polonais",
+              title: "« Le Concerto pour piano en mi mineur op. 11 de Frédéric Chopin interprété par Antonina Waliszewska »",
+              link: { href: PRESS.uep, label: "Lire l’article" },
             },
             {
               meta: "KaliszOnline · en polonais",
@@ -358,6 +404,12 @@ export const editorial: Record<EditorialPageKey, Record<SeoLocale, Editorial>> =
           heading: "Eventos",
           items: [
             {
+              meta: "10 de diciembre de 2026 · Poznań",
+              title: "El Concierto en mi menor de Chopin en un piano Alaudis",
+              text: "En el aula magna de la Universidad de Economía y Negocios de Poznań, la pianista de dieciocho años Antonina Maria Waliszewska interpretó el Concierto para piano en mi menor, op. 11, de Fryderyk Chopin en un piano de cola Alaudis. La acompañó el Fotià Quartet, un cuarteto de cuerda de Poznań fundado por estudiantes de la Academia de Música: Julia Kościukiewicz, Zuzanna Przystałowska, Maja Grzegorczyk y Małgorzata Kluska. El concierto se organizó en colaboración con la fundación de la universidad y su Universidad de la Tercera Edad «Erga Omnes».",
+              link: { href: "/galeria/antonina-waliszewska-koncert-chopina-uep-poznan", label: "Vea las fotos del concierto" },
+            },
+            {
               meta: "4 de diciembre de 2026 · Kalisz",
               title: "Visita al taller donde nació Alaudis",
               text: "El viernes a las 12:00, la Oficina de Información Turística de Kalisz invita a visitar el taller de SAP Renovation, en la calle Obozowa 18. Los asistentes verán cómo se restauran los pianos antiguos y cómo es un instrumento por dentro. La participación es gratuita.",
@@ -389,6 +441,11 @@ export const editorial: Record<EditorialPageKey, Record<SeoLocale, Editorial>> =
               meta: "Online Piano Atlas",
               title: "«¿Una nueva marca de piano? ¿En este mercado? ¡Sí, de verdad!»",
               link: { href: PRESS.pianoAtlas.es, label: "Lea el artículo" },
+            },
+            {
+              meta: "Universidad de Economía y Negocios de Poznań · en polaco",
+              title: "«Concierto para piano en mi menor, op. 11, de Fryderyk Chopin interpretado por Antonina Waliszewska»",
+              link: { href: PRESS.uep, label: "Lea el artículo" },
             },
             {
               meta: "KaliszOnline · en polaco",
@@ -430,6 +487,12 @@ export const editorial: Record<EditorialPageKey, Record<SeoLocale, Editorial>> =
           heading: "Eventi",
           items: [
             {
+              meta: "10 dicembre 2026 · Poznań",
+              title: "Il Concerto in mi minore di Chopin su un pianoforte Alaudis",
+              text: "Nell’aula magna dell’Università di Economia e Commercio di Poznań, la pianista diciottenne Antonina Maria Waliszewska ha eseguito il Concerto per pianoforte in mi minore op. 11 di Fryderyk Chopin su un pianoforte a coda Alaudis. L’ha accompagnata il Fotià Quartet, un quartetto d’archi di Poznań fondato da studentesse dell’Accademia di Musica: Julia Kościukiewicz, Zuzanna Przystałowska, Maja Grzegorczyk e Małgorzata Kluska. Il concerto è stato organizzato in collaborazione con la fondazione dell’università e la sua Università della Terza Età «Erga Omnes».",
+              link: { href: "/galeria/antonina-waliszewska-koncert-chopina-uep-poznan", label: "Guarda le foto del concerto" },
+            },
+            {
               meta: "4 dicembre 2026 · Kalisz",
               title: "Visita al laboratorio in cui è nato Alaudis",
               text: "Venerdì alle 12:00 l’Ufficio informazioni turistiche di Kalisz invita il pubblico nel laboratorio SAP Renovation, in via Obozowa 18. I partecipanti vedranno come si restaurano i pianoforti d’epoca e com’è fatto uno strumento al suo interno. La partecipazione è gratuita.",
@@ -461,6 +524,11 @@ export const editorial: Record<EditorialPageKey, Record<SeoLocale, Editorial>> =
               meta: "Online Piano Atlas",
               title: "«Un nuovo marchio di pianoforti? In questo mercato? Sì, davvero!»",
               link: { href: PRESS.pianoAtlas.it, label: "Leggi l’articolo" },
+            },
+            {
+              meta: "Università di Economia e Commercio di Poznań · in polacco",
+              title: "«Concerto per pianoforte in mi minore op. 11 di Fryderyk Chopin eseguito da Antonina Waliszewska»",
+              link: { href: PRESS.uep, label: "Leggi l’articolo" },
             },
             {
               meta: "KaliszOnline · in polacco",
