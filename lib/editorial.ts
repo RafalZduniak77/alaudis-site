@@ -597,7 +597,7 @@ export const editorial: Record<EditorialPageKey, Record<SeoLocale, Editorial>> =
             {
               meta: "Fortepian, młode talenty",
               title: "Antonina Waliszewska",
-              text: "Pianistka z Konina, uczennica Państwowej Szkoły Muzycznej II stopnia im. F. Chopina w Poznaniu w klasie fortepianu Joanny Marcinkowskiej. Laureatka ponad stu konkursów pianistycznych, stypendystka programu „Młoda Polska” Ministra Kultury i Dziedzictwa Narodowego oraz Fundacji Santander. Występowała między innymi w Muzeum Fryderyka Chopina w Warszawie, w Żelazowej Woli, w Wiedniu i w Paryżu, a jej recital w Pałacu Myśliwskim w Antoninie transmitowało Polskie Radio Chopin.\n\nNa fortepianie Alaudis zagrała podczas wizyty w naszej pracowni. Nagrania i fotografie z tego spotkania znajdziesz w galerii „W kadrze”.",
+              text: "Pianistka z Konina, kształci się pod kierunkiem prof. Joanny Marcinkowskiej w Akademii Muzycznej w Poznaniu. Laureatka ponad 160 konkursów pianistycznych w Polsce i za granicą, stypendystka programu „Młoda Polska” Ministra Kultury i Dziedzictwa Narodowego oraz Fundacji Santander. Występowała między innymi w Muzeum Fryderyka Chopina w Warszawie, w Żelazowej Woli, w Wiedniu i w Paryżu, a jej recital w Pałacu Myśliwskim w Antoninie transmitowało Polskie Radio Chopin.\n\nNa fortepianie Alaudis zagrała podczas wizyty w naszej pracowni. Nagrania i fotografie z tego spotkania znajdziesz w galerii „W kadrze”.",
               link: { href: "/galeria", label: "Otwórz galerię" },
             },
           ],
@@ -658,7 +658,7 @@ export const editorial: Record<EditorialPageKey, Record<SeoLocale, Editorial>> =
             {
               meta: "Piano, young talents",
               title: "Antonina Waliszewska",
-              text: "A pianist from Konin and a student of Joanna Marcinkowska at the Fryderyk Chopin Secondary Music School in Poznań. She has won prizes at more than a hundred piano competitions and holds scholarships from the Polish Minister of Culture’s “Młoda Polska” programme and the Santander Foundation. She has performed at the Fryderyk Chopin Museum in Warsaw, in Żelazowa Wola, Vienna and Paris, among others, and her recital at the Hunting Palace in Antonin was broadcast by Polish Radio Chopin.\n\nShe played the Alaudis grand piano during a visit to our workshop. Recordings and photographs from that meeting can be found in the “In focus” gallery.",
+              text: "A pianist from Konin who studies with Prof. Joanna Marcinkowska at the Academy of Music in Poznań. She has won prizes at more than 160 piano competitions in Poland and abroad and holds scholarships from the Polish Minister of Culture’s “Młoda Polska” programme and the Santander Foundation. She has performed at the Fryderyk Chopin Museum in Warsaw, in Żelazowa Wola, Vienna and Paris, among others, and her recital at the Hunting Palace in Antonin was broadcast by Polish Radio Chopin.\n\nShe played the Alaudis grand piano during a visit to our workshop. Recordings and photographs from that meeting can be found in the “In focus” gallery.",
               link: { href: "/galeria", label: "Open the gallery" },
             },
           ],
@@ -719,7 +719,7 @@ export const editorial: Record<EditorialPageKey, Record<SeoLocale, Editorial>> =
             {
               meta: "Klavier, junge Talente",
               title: "Antonina Waliszewska",
-              text: "Die Pianistin aus Konin ist Schülerin von Joanna Marcinkowska an der Staatlichen Fryderyk-Chopin-Musikschule in Posen. Sie ist Preisträgerin von mehr als hundert Klavierwettbewerben und Stipendiatin des Programms „Młoda Polska“ des polnischen Kulturministers sowie der Santander-Stiftung. Sie trat unter anderem im Fryderyk-Chopin-Museum in Warschau, in Żelazowa Wola, in Wien und in Paris auf; ihr Recital im Jagdschloss Antonin wurde vom Polnischen Rundfunk Chopin übertragen.\n\nAuf dem Alaudis Flügel spielte sie bei einem Besuch in unserer Werkstatt. Aufnahmen und Fotos dieser Begegnung finden Sie in der Galerie „Einblicke“.",
+              text: "Die Pianistin aus Konin wird von Prof. Joanna Marcinkowska an der Musikakademie in Posen ausgebildet. Sie ist Preisträgerin von mehr als 160 Klavierwettbewerben in Polen und im Ausland und Stipendiatin des Programms „Młoda Polska“ des polnischen Kulturministers sowie der Santander-Stiftung. Sie trat unter anderem im Fryderyk-Chopin-Museum in Warschau, in Żelazowa Wola, in Wien und in Paris auf; ihr Recital im Jagdschloss Antonin wurde vom Polnischen Rundfunk Chopin übertragen.\n\nAuf dem Alaudis Flügel spielte sie bei einem Besuch in unserer Werkstatt. Aufnahmen und Fotos dieser Begegnung finden Sie in der Galerie „Einblicke“.",
               link: { href: "/galeria", label: "Galerie öffnen" },
             },
           ],
@@ -780,7 +780,7 @@ export const editorial: Record<EditorialPageKey, Record<SeoLocale, Editorial>> =
             {
               meta: "Piano, jeunes talents",
               title: "Antonina Waliszewska",
-              text: "Pianiste originaire de Konin, élève de Joanna Marcinkowska à l’École nationale de musique Frédéric Chopin de Poznań. Lauréate de plus de cent concours de piano, elle est boursière du programme « Młoda Polska » du ministre polonais de la Culture et de la Fondation Santander. Elle s’est produite notamment au Musée Frédéric Chopin de Varsovie, à Żelazowa Wola, à Vienne et à Paris, et son récital au Palais de chasse d’Antonin a été retransmis par la Radio polonaise Chopin.\n\nElle a joué sur le piano à queue Alaudis lors d’une visite dans notre atelier. Les enregistrements et les photographies de cette rencontre se trouvent dans la galerie « En images ».",
+              text: "Pianiste originaire de Konin, elle se forme auprès de la professeure Joanna Marcinkowska à l’Académie de musique de Poznań. Lauréate de plus de 160 concours de piano en Pologne et à l’étranger, elle est boursière du programme « Młoda Polska » du ministre polonais de la Culture et de la Fondation Santander. Elle s’est produite notamment au Musée Frédéric Chopin de Varsovie, à Żelazowa Wola, à Vienne et à Paris, et son récital au Palais de chasse d’Antonin a été retransmis par la Radio polonaise Chopin.\n\nElle a joué sur le piano à queue Alaudis lors d’une visite dans notre atelier. Les enregistrements et les photographies de cette rencontre se trouvent dans la galerie « En images ».",
               link: { href: "/galeria", label: "Ouvrir la galerie" },
             },
           ],
@@ -841,7 +841,7 @@ export const editorial: Record<EditorialPageKey, Record<SeoLocale, Editorial>> =
             {
               meta: "Piano, jóvenes talentos",
               title: "Antonina Waliszewska",
-              text: "Pianista de Konin, alumna de la clase de piano de Joanna Marcinkowska en la Escuela Estatal de Música de segundo grado Fryderyk Chopin de Poznań. Premiada en más de cien concursos de piano, es becaria del programa «Młoda Polska» del ministro de Cultura y Patrimonio Nacional de Polonia y de la Fundación Santander. Ha actuado, entre otros lugares, en el Museo Fryderyk Chopin de Varsovia, en Żelazowa Wola, en Viena y en París, y su recital en el Palacio de Caza de Antonin fue retransmitido por la emisora Polskie Radio Chopin.\n\nTocó el piano de cola Alaudis durante una visita a nuestro taller. Las grabaciones y fotografías de aquel encuentro pueden verse en la galería «En imágenes».",
+              text: "Pianista de Konin, se forma con la profesora Joanna Marcinkowska en la Academia de Música de Poznań. Premiada en más de 160 concursos de piano en Polonia y en el extranjero, es becaria del programa «Młoda Polska» del ministro de Cultura y Patrimonio Nacional de Polonia y de la Fundación Santander. Ha actuado, entre otros lugares, en el Museo Fryderyk Chopin de Varsovia, en Żelazowa Wola, en Viena y en París, y su recital en el Palacio de Caza de Antonin fue retransmitido por la emisora Polskie Radio Chopin.\n\nTocó el piano de cola Alaudis durante una visita a nuestro taller. Las grabaciones y fotografías de aquel encuentro pueden verse en la galería «En imágenes».",
               link: { href: "/galeria", label: "Abra la galería" },
             },
           ],
@@ -902,7 +902,7 @@ export const editorial: Record<EditorialPageKey, Record<SeoLocale, Editorial>> =
             {
               meta: "Pianoforte, giovani talenti",
               title: "Antonina Waliszewska",
-              text: "Pianista di Konin, allieva della classe di pianoforte di Joanna Marcinkowska alla Scuola Statale di Musica di secondo grado Fryderyk Chopin di Poznań. Premiata in oltre cento concorsi pianistici, è borsista del programma «Młoda Polska» del Ministro della Cultura e del Patrimonio Nazionale polacco e della Fondazione Santander. Si è esibita, tra l’altro, al Museo Fryderyk Chopin di Varsavia, a Żelazowa Wola, a Vienna e a Parigi, e il suo recital al Palazzo di caccia di Antonin è stato trasmesso dall’emittente Polskie Radio Chopin.\n\nHa suonato il pianoforte a coda Alaudis durante una visita al nostro laboratorio. Trovi registrazioni e fotografie di quell’incontro nella galleria «In immagini».",
+              text: "Pianista di Konin, si forma con la professoressa Joanna Marcinkowska all’Accademia di Musica di Poznań. Premiata in oltre 160 concorsi pianistici in Polonia e all’estero, è borsista del programma «Młoda Polska» del Ministro della Cultura e del Patrimonio Nazionale polacco e della Fondazione Santander. Si è esibita, tra l’altro, al Museo Fryderyk Chopin di Varsavia, a Żelazowa Wola, a Vienna e a Parigi, e il suo recital al Palazzo di caccia di Antonin è stato trasmesso dall’emittente Polskie Radio Chopin.\n\nHa suonato il pianoforte a coda Alaudis durante una visita al nostro laboratorio. Trovi registrazioni e fotografie di quell’incontro nella galleria «In immagini».",
               link: { href: "/galeria", label: "Apri la galleria" },
             },
           ],
