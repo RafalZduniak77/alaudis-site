@@ -877,7 +877,7 @@ function organizationSchema(locale: SeoLocale) {
       },
       {
         "@type": "ContactPoint",
-        telephone: "+48606384105",
+        telephone: "+48694424139",
         contactType: "sales",
         availableLanguage: ["pl", "en", "de", "fr"],
       },

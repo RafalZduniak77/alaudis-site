@@ -31,6 +31,9 @@ export const SERVICE_NAMES_PL: Record<TunerService, string> = {
 export type Tuner = {
   _id: string; name: string; region: string; city: string; country?: string;
   phone: string; email?: string; website?: string; services?: string[];
+  /** Okładka albumu wybranego w panelu: zdjęcie na dużej wizytówce. */
+  photo?: { src: string; srcSet: string; width: number; height: number; lqip?: string };
+  albumSlug?: string;
 };
 
 type Card = { title: string; text: string };
@@ -44,7 +47,7 @@ type Copy = {
   wanted: string;
   emptyTitle: string; emptyText: string;
   regionEmptyTitle: string; regionEmptyText: string; askUs: string; applyHere: string;
-  call: string; write: string; website: string;
+  call: string; write: string; website: string; album: string; direct: string;
   services: Record<TunerService, string>;
   whyEyebrow: string; whyTitle: string; why: Card[];
   stepsEyebrow: string; stepsTitle: string; steps: Card[];
@@ -79,7 +82,7 @@ export const tunersCopy: Record<TunerLanguage, Copy> = {
     regionEmptyTitle: "W tym regionie nie mamy jeszcze stroiciela",
     regionEmptyText: "Napisz do nas — pomożemy znaleźć fachowca. Jesteś stroicielem z tego regionu? Bądź pierwszy na liście.",
     askUs: "Zapytaj nas", applyHere: "Zgłoś się jako stroiciel",
-    call: "Zadzwoń", write: "Napisz", website: "Strona www",
+    call: "Zadzwoń", write: "Napisz", website: "Strona www", album: "Zobacz album", direct: "Zadzwoń bezpośrednio",
     services: { tuning: "Strojenie", regulation: "Regulacja mechanizmu", voicing: "Intonacja", repairs: "Naprawy", concert: "Obsługa koncertów" },
     whyEyebrow: "Dla stroicieli", whyTitle: "Dlaczego warto dołączyć",
     why: [
@@ -131,7 +134,7 @@ export const tunersCopy: Record<TunerLanguage, Copy> = {
     regionEmptyTitle: "We do not have a tuner in this region yet",
     regionEmptyText: "Write to us — we will help you find a professional. Are you a tuner from this region? Be the first on the list.",
     askUs: "Ask us", applyHere: "Apply as a tuner",
-    call: "Call", write: "E-mail", website: "Website",
+    call: "Call", write: "E-mail", website: "Website", album: "View album", direct: "Call directly",
     services: { tuning: "Tuning", regulation: "Action regulation", voicing: "Voicing", repairs: "Repairs", concert: "Concert service" },
     whyEyebrow: "For tuners", whyTitle: "Why join",
     why: [
@@ -183,7 +186,7 @@ export const tunersCopy: Record<TunerLanguage, Copy> = {
     regionEmptyTitle: "In dieser Region haben wir noch keinen Stimmer",
     regionEmptyText: "Schreiben Sie uns — wir helfen Ihnen, einen Fachmann zu finden. Sie sind Stimmer aus dieser Region? Seien Sie der Erste auf der Liste.",
     askUs: "Fragen Sie uns", applyHere: "Als Stimmer bewerben",
-    call: "Anrufen", write: "E-Mail", website: "Website",
+    call: "Anrufen", write: "E-Mail", website: "Website", album: "Album ansehen", direct: "Direkt anrufen",
     services: { tuning: "Stimmung", regulation: "Regulierung der Mechanik", voicing: "Intonation", repairs: "Reparaturen", concert: "Konzertbetreuung" },
     whyEyebrow: "Für Klavierstimmer", whyTitle: "Warum es sich lohnt",
     why: [
@@ -235,7 +238,7 @@ export const tunersCopy: Record<TunerLanguage, Copy> = {
     regionEmptyTitle: "Nous n’avons pas encore d’accordeur dans cette région",
     regionEmptyText: "Écrivez-nous — nous vous aiderons à trouver un professionnel. Vous êtes accordeur dans cette région ? Soyez le premier sur la liste.",
     askUs: "Nous écrire", applyHere: "Postuler comme accordeur",
-    call: "Appeler", write: "E-mail", website: "Site web",
+    call: "Appeler", write: "E-mail", website: "Site web", album: "Voir l’album", direct: "Appeler directement",
     services: { tuning: "Accord", regulation: "Réglage de la mécanique", voicing: "Harmonisation", repairs: "Réparations", concert: "Service de concert" },
     whyEyebrow: "Pour les accordeurs", whyTitle: "Pourquoi nous rejoindre",
     why: [
@@ -287,7 +290,7 @@ export const tunersCopy: Record<TunerLanguage, Copy> = {
     regionEmptyTitle: "Todavía no tenemos afinador en esta región",
     regionEmptyText: "Escríbanos: le ayudaremos a encontrar un profesional. ¿Es usted afinador de esta región? Sea el primero de la lista.",
     askUs: "Escríbanos", applyHere: "Solicitar como afinador",
-    call: "Llamar", write: "Correo", website: "Sitio web",
+    call: "Llamar", write: "Correo", website: "Sitio web", album: "Ver álbum", direct: "Llamar directamente",
     services: { tuning: "Afinación", regulation: "Regulación del mecanismo", voicing: "Armonización", repairs: "Reparaciones", concert: "Servicio de conciertos" },
     whyEyebrow: "Para afinadores", whyTitle: "Por qué unirse",
     why: [
@@ -339,7 +342,7 @@ export const tunersCopy: Record<TunerLanguage, Copy> = {
     regionEmptyTitle: "In questa regione non abbiamo ancora un accordatore",
     regionEmptyText: "Scrivici: ti aiuteremo a trovare un professionista. Sei un accordatore di questa regione? Sii il primo dell’elenco.",
     askUs: "Scrivici", applyHere: "Candidati come accordatore",
-    call: "Chiama", write: "E-mail", website: "Sito web",
+    call: "Chiama", write: "E-mail", website: "Sito web", album: "Sfoglia l’album", direct: "Chiama direttamente",
     services: { tuning: "Accordatura", regulation: "Regolazione della meccanica", voicing: "Intonazione", repairs: "Riparazioni", concert: "Servizio concerti" },
     whyEyebrow: "Per gli accordatori", whyTitle: "Perché unirsi",
     why: [

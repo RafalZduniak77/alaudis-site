@@ -72,6 +72,7 @@ const tuner = defineType({
     defineField({ name: "phone", title: "Telefon", type: "string", description: "Widoczny na stronie, np. +48 600 000 000.", validation: rule => rule.required().max(40) }),
     defineField({ name: "email", title: "E-mail (opcjonalnie)", type: "string", description: "Jeśli wpiszesz adres, na stronie pojawi się przycisk „Napisz”. Zostaw puste, aby pokazać tylko telefon.", validation: rule => rule.email() }),
     defineField({ name: "website", title: "Strona www (opcjonalnie)", type: "string", validation: rule => rule.max(200) }),
+    defineField({ name: "album", title: "Album ze zdjęciami (opcjonalnie)", type: "reference", to: [{ type: "galleryAlbum" }], description: "Wybierz album stroiciela z galerii. Okładka albumu stanie się zdjęciem na dużej wizytówce, a pod danymi pojawi się przycisk prowadzący do albumu." }),
     defineField({ name: "services", title: "Zakres usług (opcjonalnie)", type: "array", of: [defineArrayMember({ type: "string" })], options: { list: [{ title: "Strojenie", value: "tuning" }, { title: "Regulacja mechanizmu", value: "regulation" }, { title: "Intonacja", value: "voicing" }, { title: "Naprawy", value: "repairs" }, { title: "Obsługa koncertów", value: "concert" }] } }),
   ],
   preview: { select: { title: "name", city: "city", region: "region", country: "country" }, prepare: ({ title, city, region, country }) => ({ title: title || "Nowy stroiciel", subtitle: [city, region === "abroad" ? country || "poza Polską" : region].filter(Boolean).join(" · ") }) },

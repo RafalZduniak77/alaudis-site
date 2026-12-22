@@ -36,9 +36,9 @@ const PAULINA_PHONE_RAW = "48668216442";
 const PAULINA_PHONE_DISPLAY = "+48 668 216 442";
 const PAULINA_EMAIL = "Paulina@saprenovation.eu";
 
-const KRZYSZTOF_PHONE_RAW = "48606384105";
-const KRZYSZTOF_PHONE_DISPLAY = "+48 606 384 105";
-const KRZYSZTOF_EMAIL = "Krzysztof@saprenovation.eu";
+const SZYMON_PHONE_RAW = "48694424139";
+const SZYMON_PHONE_DISPLAY = "+48 694 424 139";
+const SZYMON_EMAIL = "Szymon@saprenovation.eu";
 
 // ==========================================================
 // POMOCNICZE LINKI WIADOMOŚCI
@@ -216,15 +216,15 @@ export default function KontaktPage() {
             </div>
 
             {/* ==================================================
-                KRZYSZTOF
+                SZYMON
                ================================================== */}
             <div className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] rounded-[24px] lg:h-[calc(100svh-252px)] lg:max-h-[760px] lg:min-h-[400px] lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] border border-black/10 bg-[#0b0b0b] text-white shadow-[0_24px_60px_rgba(0,0,0,0.18)]">
               <div className="relative aspect-[2/3] w-full overflow-hidden rounded-l-[24px] bg-[#080808] lg:aspect-auto">
                 <div className="absolute inset-0">
                   <div className="relative h-full w-full">
                     <Image
-                      src="/kontakt/krzysztof-skwarek.jpg"
-                      alt="Krzysztof Skwarek"
+                      src="/kontakt/Szymon.jpg"
+                      alt="Szymon Żubertowski"
                       fill
                       priority
                       sizes="(min-width: 1024px) 25vw, 40vw"
@@ -241,40 +241,40 @@ export default function KontaktPage() {
                 </p>
 
                 <h2 className="mt-3 text-xl font-light sm:text-2xl xl:text-3xl text-white">
-                  Krzysztof Skwarek
+                  Szymon Żubertowski
                 </h2>
 
                 <p className="mt-3 text-sm sm:text-base xl:mt-4 xl:text-lg text-white/95">
                   <a
-                    href={`tel:+${KRZYSZTOF_PHONE_RAW}`}
+                    href={`tel:+${SZYMON_PHONE_RAW}`}
                     className="transition hover:text-white"
                   >
-                    {KRZYSZTOF_PHONE_DISPLAY}
+                    {SZYMON_PHONE_DISPLAY}
                   </a>
                 </p>
 
                 <p className="mt-1.5 break-words text-sm sm:text-base lg:text-sm xl:mt-2 xl:text-lg text-white/95">
                   <a
-                    href={`mailto:${KRZYSZTOF_EMAIL}`}
+                    href={`mailto:${SZYMON_EMAIL}`}
                     className="transition hover:text-white"
                   >
-                    {KRZYSZTOF_EMAIL.split("@")[0]}@<wbr />{KRZYSZTOF_EMAIL.split("@")[1]}
+                    {SZYMON_EMAIL.split("@")[0]}@<wbr />{SZYMON_EMAIL.split("@")[1]}
                   </a>
                 </p>
 
                 <div className="mt-5 xl:mt-7">
                   <div className="flex flex-wrap gap-2">
                     <a
-                      href={`tel:+${KRZYSZTOF_PHONE_RAW}`}
+                      href={`tel:+${SZYMON_PHONE_RAW}`}
                       className="rounded-full border border-white/35 bg-white/10 px-4 py-2.5 text-[10px] uppercase tracking-[0.18em] text-white transition hover:border-white hover:bg-white hover:text-black"
                     >
                       Zadzwoń
                     </a>
 
                     <MessageMenu
-                      phoneRaw={KRZYSZTOF_PHONE_RAW}
-                      personName="Krzysztof"
-                      emailAddress={KRZYSZTOF_EMAIL}
+                      phoneRaw={SZYMON_PHONE_RAW}
+                      personName="Szymon"
+                      emailAddress={SZYMON_EMAIL}
                     />
                   </div>
                 </div>
@@ -369,8 +369,8 @@ export default function KontaktPage() {
                     <p><a href={`mailto:${PAULINA_EMAIL}`} className="break-all text-white/80 transition hover:text-white" > {PAULINA_EMAIL} </a></p>
                   </div>
                   <div className="space-y-0.5">
-                    <p><a href={`tel:+${KRZYSZTOF_PHONE_RAW}`} className="transition hover:text-[#d3bd8b]" > {KRZYSZTOF_PHONE_DISPLAY} </a></p>
-                    <p><a href={`mailto:${KRZYSZTOF_EMAIL}`} className="break-all text-white/80 transition hover:text-white" > {KRZYSZTOF_EMAIL} </a></p>
+                    <p><a href={`tel:+${SZYMON_PHONE_RAW}`} className="transition hover:text-[#d3bd8b]" > {SZYMON_PHONE_DISPLAY} </a></p>
+                    <p><a href={`mailto:${SZYMON_EMAIL}`} className="break-all text-white/80 transition hover:text-white" > {SZYMON_EMAIL} </a></p>
                   </div>
                 </div>
               </div>
