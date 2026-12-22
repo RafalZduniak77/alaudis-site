@@ -31,19 +31,17 @@ test("Photo pagination keeps order, dimensions and multilingual descriptions", a
   assert.equal(new Set([...first, ...next].map(photo => photo._key)).size, 31);
 });
 
-test("High-resolution landscape, portrait and panorama originals have bounded 4K viewer variants", () => {
+test("High-resolution landscape, portrait and panorama originals have bounded 2400 px viewer variants", () => {
   for (const [width, height] of [[12000, 8000], [8000, 12000], [24000, 4000]]) {
-    const photo = { url: asset.url, width, height };
+    const photo = { url: "/media/photo/album-test/img-a", width, height };
     const display = photoDisplaySize(photo);
-    assert.equal(Math.max(display.width, display.height), 3840);
+    assert.equal(Math.max(display.width, display.height), 2400);
     assert(Math.abs(display.width / display.height - width / height) < 0.001);
     const variants = photoWidths(photo);
     assert.equal(Math.max(...variants), display.width);
-    const url = new URL(photoUrl(photo, 24000, 85));
-    assert.equal(Number(url.searchParams.get("w")), display.width);
-    assert.equal(url.searchParams.get("fit"), "max");
-    assert.equal(url.searchParams.get("q"), "85");
-    assert.equal(url.searchParams.get("auto"), "format");
+    const url = new URL(photoUrl(photo, 24000), "https://alaudis.eu");
+    assert.equal(url.pathname, photo.url);
+    assert(Number(url.searchParams.get("w")) <= 2400);
     const localPhoto = { ...photo, url: "/sample-photographer-original.jpg" };
     assert(Number(new URL(photoUrl(localPhoto, 24000), "http://localhost").searchParams.get("w")) <= display.width);
     assert(Math.max(...photoWidths(localPhoto)) <= display.width);
@@ -57,15 +55,14 @@ test("Cover follows its key after reordering and unpublished albums disappear", 
   assert.equal(await run(`count(*[${published}])`, [asset, { ...album, _id: "drafts.album-test" }]), 0);
 });
 
-test("Thumbnails use bounded CDN variants and do not request originals", () => {
-  const photo = { url: asset.url, width: 2400, height: 1600 };
-  const thumb = new URL(photoUrl(photo, 320));
-  assert.equal(thumb.searchParams.get("w"), "320");
-  assert.equal(thumb.searchParams.get("auto"), "format");
-  assert.equal(thumb.searchParams.get("q"), "80");
-  assert.equal(new URL(photoUrl(photo, 3840)).searchParams.get("w"), "2400");
+test("Only web variants are used in a gallery", () => {
+  const photo = { url: "/media/photo/album-test/img-a", width: 2400, height: 1600 };
+  assert.equal(photoUrl(photo, 320), photo.url + "?w=320");
+  assert.equal(photoUrl(photo, 3840), photo.url + "?w=2400");
   assert.equal(Math.max(...photoWidths(photo)), 2400);
-  assert.throws(() => photoUrl({ ...photo, url: "https://untrusted.example/image.jpg" }, 320));
+  for (const url of [asset.url, "https://untrusted.example/image.jpg", "//untrusted.example/image.jpg"]) {
+    assert.throws(() => photoUrl({ ...photo, url }, 320));
+  }
 });
 
 const videoAsset = { _id: "file-concert-mp4", _type: "sanity.fileAsset", url: "https://cdn.sanity.io/files/example/gallery_preview/concert.mp4", mimeType: "video/mp4" };

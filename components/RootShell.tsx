@@ -1,4 +1,5 @@
 import CookieConsent from "@/components/CookieConsent";
+import MediaGuard from "@/components/MediaGuard";
 import type { SeoLocale } from "@/lib/seo";
 import "@/app/globals.css";
 
@@ -16,6 +17,7 @@ export default function RootShell({
     <html lang={lang}>
       <body>
         {children}
+        <MediaGuard />
         <CookieConsent />
       </body>
     </html>

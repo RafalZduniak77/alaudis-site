@@ -1,0 +1,236 @@
+# ALAUDIS • Plik tworzony przez scripts/prepare-media.mjs
+*
+!app
+!app/**
+!components
+!components/**
+!lib
+!lib/**
+!sanity
+!sanity/**
+!package.json
+!package-lock.json
+!tsconfig.json
+!next.config.ts
+!proxy.ts
+!sanity.config.ts
+!sanity.cli.ts
+!eslint.config.mjs
+!postcss.config.mjs
+!public
+public/*
+!public/galeria-home
+public/galeria-home/*
+!public/hero
+public/hero/*
+!public/historia
+public/historia/*
+!public/historia-video-web
+public/historia-video-web/*
+!public/historia-video-web/posters
+public/historia-video-web/posters/*
+!public/konfigurator
+public/konfigurator/*
+!public/kontakt
+public/kontakt/*
+!public/models
+public/models/*
+!public/rzemioslo
+public/rzemioslo/*
+!scripts
+scripts/*
+!scripts/check-public.mjs
+!scripts/public.sha256
+!public/apple-touch-icon-alaudis-transparent-v4.png
+!public/apple-touch-icon.png
+!public/favicon-192.png
+!public/favicon-48.png
+!public/favicon.ico
+!public/galeria-home/10.jpg
+!public/galeria-home/11.jpg
+!public/galeria-home/12.jpg
+!public/galeria-home/2.jpg
+!public/galeria-home/3.jpg
+!public/galeria-home/5.jpg
+!public/galeria-home/Czarny Poliester połysk-v2.png
+!public/galeria-home/Heban polerowany.png
+!public/galeria-home/Konferencyjna 1.jpg
+!public/galeria-home/Salonik 1.jpg
+!public/galeria-home/Salonik 2.jpg
+!public/galeria-home/okleina-jablon-indyjska-polysk.png
+!public/googleba22420989c2f396.html
+!public/hero.png
+!public/hero/artysci-duet.jpg
+!public/hero/artysci-pianistka.jpg
+!public/hero/gala-logo.jpg
+!public/hero/gala-pianista.jpg
+!public/hero/gala-sala.jpg
+!public/hero/gala-scena.jpg
+!public/hero/manufaktura.jpg
+!public/hero/stroiciele-1.jpg
+!public/hero/stroiciele-2.jpg
+!public/hero/stroiciele-3.jpg
+!public/hero/stroiciele-4.jpg
+!public/hero/stroiciele-5.jpg
+!public/historia-video-web/historia-01.mp4
+!public/historia-video-web/historia-02.mp4
+!public/historia-video-web/historia-03.mp4
+!public/historia-video-web/historia-04.mp4
+!public/historia-video-web/historia-05.mp4
+!public/historia-video-web/historia-06.mp4
+!public/historia-video-web/historia-07.mp4
+!public/historia-video-web/historia-08.mp4
+!public/historia-video-web/historia-09.mp4
+!public/historia-video-web/historia-10.mp4
+!public/historia-video-web/historia-11.mp4
+!public/historia-video-web/historia-12.mp4
+!public/historia-video-web/historia-14.mp4
+!public/historia-video-web/historia-15.mp4
+!public/historia-video-web/historia-16.mp4
+!public/historia-video-web/historia-17.mp4
+!public/historia-video-web/historia-18.mp4
+!public/historia-video-web/posters/historia-01.jpg
+!public/historia-video-web/posters/historia-02.jpg
+!public/historia-video-web/posters/historia-03.jpg
+!public/historia-video-web/posters/historia-04.jpg
+!public/historia-video-web/posters/historia-05.jpg
+!public/historia-video-web/posters/historia-06.jpg
+!public/historia-video-web/posters/historia-07.jpg
+!public/historia-video-web/posters/historia-08.jpg
+!public/historia-video-web/posters/historia-09.jpg
+!public/historia-video-web/posters/historia-10.jpg
+!public/historia-video-web/posters/historia-11.jpg
+!public/historia-video-web/posters/historia-12.jpg
+!public/historia-video-web/posters/historia-14.jpg
+!public/historia-video-web/posters/historia-15.jpg
+!public/historia-video-web/posters/historia-16.jpg
+!public/historia-video-web/posters/historia-17.jpg
+!public/historia-video-web/posters/historia-18.jpg
+!public/historia-video-web/posters/video-19-web.jpg
+!public/historia-video-web/posters/video-20-web.jpg
+!public/historia-video-web/video-19-web.mp4
+!public/historia-video-web/video-20-web.mp4
+!public/historia/1 Dusza .jpg
+!public/historia/10 Mechanizm Renner.jpg
+!public/historia/11 Klawiatura Kluge.jpg
+!public/historia/12 Ostateczna regulacja intonacja .jpg
+!public/historia/2 Drewno gra.jpg
+!public/historia/3 Rezonans konstrukcji.jpg
+!public/historia/4 Lakierowanie .jpg
+!public/historia/5 Wykończenie.jpg
+!public/historia/5 Wykończenie.jpg
+!public/historia/6 Dno rezonansowe.jpg
+!public/historia/7 Mostki klonowe .jpg
+!public/historia/8 Naciąg.jpg
+!public/historia/8 Naciąg.jpg
+!public/historia/9 Struny basowe Heller.jpg
+!public/konfigurator/Bialy poliester połysk-214.png
+!public/konfigurator/Bialy poliester połysk-275.png
+!public/konfigurator/Bialy poliester połysk.png
+!public/konfigurator/Czarny Poliester połysk-v2-214.png
+!public/konfigurator/Czarny Poliester połysk-v2-275.png
+!public/konfigurator/Czarny Poliester połysk-v2.png
+!public/konfigurator/Ferrari poliester połysk-214.png
+!public/konfigurator/Ferrari poliester połysk-275.png
+!public/konfigurator/Ferrari poliester połysk.png
+!public/konfigurator/dno-chiresse-214.jpg
+!public/konfigurator/dno-chiresse-275.jpg
+!public/konfigurator/dno-chiresse.jpg
+!public/konfigurator/dno-strunz-214.jpg
+!public/konfigurator/dno-strunz-275.jpg
+!public/konfigurator/dno-strunz.jpg
+!public/konfigurator/heban-polerowany-214.png
+!public/konfigurator/heban-polerowany-275.png
+!public/konfigurator/heban-polerowany.png
+!public/konfigurator/klawiatura Alaudis SAP-214.jpg
+!public/konfigurator/klawiatura Alaudis SAP-275.jpg
+!public/konfigurator/klawiatura Alaudis SAP.jpg
+!public/konfigurator/klawiatura Kluge-214.JPG
+!public/konfigurator/klawiatura Kluge-275.JPG
+!public/konfigurator/klawiatura Kluge.JPG
+!public/konfigurator/kolor ramy srebny-214.png
+!public/konfigurator/kolor ramy srebny-275.png
+!public/konfigurator/kolor ramy srebny.png
+!public/konfigurator/kolor ramy złoty-214.JPG
+!public/konfigurator/kolor ramy złoty-275.JPG
+!public/konfigurator/kolor ramy złoty.JPG
+!public/konfigurator/kolor sukna biały-214.jpg
+!public/konfigurator/kolor sukna biały-275.jpg
+!public/konfigurator/kolor sukna biały.jpg
+!public/konfigurator/kolor sukna czarny-214.jpg
+!public/konfigurator/kolor sukna czarny-275.jpg
+!public/konfigurator/kolor sukna czarny.jpg
+!public/konfigurator/kolor sukna czerwony-214.jpg
+!public/konfigurator/kolor sukna czerwony-275.jpg
+!public/konfigurator/kolor sukna czerwony.jpg
+!public/konfigurator/kołki stroikowe blau-214.jpg
+!public/konfigurator/kołki stroikowe blau-275.jpg
+!public/konfigurator/kołki stroikowe blau.jpg
+!public/konfigurator/kołki stroikowe niklowane-214.jpg
+!public/konfigurator/kołki stroikowe niklowane-275.jpg
+!public/konfigurator/kołki stroikowe niklowane.jpg
+!public/konfigurator/lakierowanie dna rezonansowego mat-214.jpg
+!public/konfigurator/lakierowanie dna rezonansowego mat-275.jpg
+!public/konfigurator/lakierowanie dna rezonansowego mat.jpg
+!public/konfigurator/lakierowanie dna rezonansowego połysk-214.jpg
+!public/konfigurator/lakierowanie dna rezonansowego połysk-275.jpg
+!public/konfigurator/lakierowanie dna rezonansowego połysk.jpg
+!public/konfigurator/mechanizm Alaudis SAP Renovation-214.jpg
+!public/konfigurator/mechanizm Alaudis SAP Renovation-275.jpg
+!public/konfigurator/mechanizm Alaudis SAP Renovation.jpg
+!public/konfigurator/mechanizm Renner-214.jpg
+!public/konfigurator/mechanizm Renner-275.jpg
+!public/konfigurator/mechanizm Renner.jpg
+!public/konfigurator/mostki-buk-214.JPG
+!public/konfigurator/mostki-buk-275.JPG
+!public/konfigurator/mostki-buk.JPG
+!public/konfigurator/mostki-klon-214.JPG
+!public/konfigurator/mostki-klon-275.JPG
+!public/konfigurator/mostki-klon.JPG
+!public/konfigurator/młotki Abbel-214.JPG
+!public/konfigurator/młotki Abbel-275.JPG
+!public/konfigurator/młotki Abbel.JPG
+!public/konfigurator/młotki Renner-214.JPG
+!public/konfigurator/młotki Renner-275.JPG
+!public/konfigurator/młotki Renner.JPG
+!public/konfigurator/okleina-jablon-indyjska-polysk-214.png
+!public/konfigurator/okleina-jablon-indyjska-polysk-275.png
+!public/konfigurator/okleina-jablon-indyjska-polysk.png
+!public/konfigurator/srtuny basowe sap-214.jpg
+!public/konfigurator/srtuny basowe sap-275.jpg
+!public/konfigurator/srtuny basowe sap.jpg
+!public/konfigurator/struny basowe heller-214.jpg
+!public/konfigurator/struny basowe heller-275.jpg
+!public/konfigurator/struny basowe heller.jpg
+!public/konfigurator/struny stalowe paulello-214.jpg
+!public/konfigurator/struny stalowe paulello-275.jpg
+!public/konfigurator/struny stalowe paulello.jpg
+!public/konfigurator/struny stalowe resalu-214.jpg
+!public/konfigurator/struny stalowe resalu-275.jpg
+!public/konfigurator/struny stalowe resalu.jpg
+!public/konfigurator/tłumiki alaudis-214.jpg
+!public/konfigurator/tłumiki alaudis-275.jpg
+!public/konfigurator/tłumiki alaudis.jpg
+!public/konfigurator/tłumiki renner-214.jpg
+!public/konfigurator/tłumiki renner-275.jpg
+!public/konfigurator/tłumiki renner.jpg
+!public/kontakt/Andrzej.jpg
+!public/kontakt/Piotr.jpg
+!public/kontakt/Szymon.jpg
+!public/kontakt/krzysztof-skwarek.jpg
+!public/kontakt/paulina-przybylska.jpg
+!public/logo-alaudis.png
+!public/models/alaudis-demo.glb
+!public/models/czerwony-polysk.glb
+!public/og-alaudis.jpg
+!public/rzemioslo/brzmienie-leszek-mozdzer-gala.jpg
+!public/wnetrze-default.jpg
+!public/znak-wodny-alaudis.png
+**/.DS_Store
+**/.swift
+**/.env*
+**/*.pem
+**/*.key
+**/prywatne/**
+**/oryginaly/**
+**/manifest.jsonl

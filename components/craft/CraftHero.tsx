@@ -4,6 +4,7 @@
 // BANER STRONY RZEMIOSŁO — film na cały ekran
 // ==========================================================
 
+import FilmMark from "@/components/gallery/FilmMark";
 import { useEffect, useRef, useState } from "react";
 import { craftPoster, type CraftVideo } from "./videos";
 
@@ -45,6 +46,7 @@ export default function CraftHero({ video, eyebrow, title, cta, pauseLabel, play
         aria-label={video.title}
         className="absolute inset-0 -z-10 h-full w-full object-cover"
       />
+      <FilmMark src={video.src} banner />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-black/35 via-black/5 to-black/70" />
 
       <div className="mx-auto flex w-full max-w-[1520px] items-end justify-between gap-6 px-6 pb-14 sm:px-10 sm:pb-20 lg:px-16">

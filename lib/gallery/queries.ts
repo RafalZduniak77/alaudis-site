@@ -26,8 +26,7 @@ export const galleryItemProjection = `
 // Production films shown on the Craft page (/rzemioslo); kept out of the gallery lists above.
 export const craftVideosQuery = `*[${publishedVideo} && section == "craft"] | order(coalesce(order, 1000000) asc, _createdAt asc) {
   _id, title, description, duration,
-  "src": video.asset->url,
-  "poster": poster.asset->url
+  "mimeType": video.asset->mimeType
 }`;
 // Videos with an editor-set order come first; the rest stay newest first.
 export const galleryItemsOrder = `_type asc, coalesce(order, 1000000) asc, coalesce(date, _createdAt) desc, _id asc`;
@@ -42,3 +41,11 @@ export const videoPageProjection = `{
 }`;
 export const videoPageQuery = `*[${publishedVideo} && _id in $ids][0]${videoPageProjection}`;
 export const videoListQuery = `*[${publishedVideo}] | order(coalesce(section, "sound") desc, coalesce(order, 1000000) asc, coalesce(date, _createdAt) desc, _id asc)${videoPageProjection}`;
+
+// Jeden odczyt dla całej mapy, niezależny od stronicowania kart w galerii.
+export const gallerySitemapQuery = `{
+  "albums": *[${published}] | order(${galleryItemsOrder}) {
+    "slug": slug.current, "updatedAt": _updatedAt
+  },
+  "films": ${videoListQuery}
+}`;

@@ -46,6 +46,12 @@ export const gallerySeo: Record<GalleryLocale, { title: string; description: str
   },
 };
 
+// Zachowaj tytuł redakcyjny. Dopisz markę tylko tam, gdzie jeszcze jej nie ma.
+export function albumTitle(locale: GalleryLocale, name: string, seoTitle: string) {
+  const title = seoTitle || `${name} – ${gallerySeo[locale].photos}`;
+  return /\balaudis\b/i.test(title) ? title : `${title} | ALAUDIS`;
+}
+
 // Opis w wynikach Google mieści ok. 155 znaków: dłuższy tekst kończymy na pełnym słowie.
 export function metaDescription(text: string, max = 155) {
   const clean = text.replace(/\s+/g, " ").trim();

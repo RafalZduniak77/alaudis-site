@@ -106,8 +106,9 @@ async function loadVideos(language: CraftLanguage): Promise<CraftVideo[]> {
   if (!cms.length) return craftContent[language].videos;
   return cms.map((video) => ({
     src: video.src,
-    // Sanity image CDN: sharp but light first frame.
-    poster: `${video.poster}?w=1600&fit=max&auto=format&q=80`,
+    mimeType: video.mimeType,
+    // Compact preview from the published gallery.
+    poster: `${video.poster}?w=1600`,
     posterSource: video.poster,
     title: video.title[locale]?.trim() || video.title.pl || "",
     text: video.description?.[locale]?.trim() || video.description?.pl || "",

@@ -50,3 +50,16 @@ public/video/*.MOV
 
 # Oryginalne filmy źródłowe (za duże do repozytorium)
 /NA STRONIE MEGA/
+
+# Foldery robocze: zdjęcia źródłowe, filmy, analizy i raporty (tylko na dysku)
+/FOTY Oliwia na stronę\ /
+/KONCERT EMOL ANTOSIA UNIWERSYTAT EKONOMICZNY\ /
+/MEGA FOTY NA STRONIE\ /
+/STROICIELE ALAUDIS/
+/VIDEO/
+/Analiza_ALAUDIS_*/
+/Audyt-SEO-ALAUDIS-*/
+/Raport_ALAUDIS_*
+
+# Notatka wewnętrzna (ścieżki z tego komputera) — repozytorium jest publiczne
+/OCHRONA-ALAUDIS.md

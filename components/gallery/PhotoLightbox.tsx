@@ -36,8 +36,8 @@ function ControlIcon({ name }: { name: keyof typeof iconPaths }) {
 export default function PhotoLightbox({ photos, labels, author, locale, index, total, reducedMotion, close, onClosed, onView, loadMore, loading, error, refresh }: Props) {
   const copy = galleryCopy[locale];
   const slides = useMemo(() => photos.map((photo, i) => ({
-    src: photoUrl(photo, 1920, 85), ...photoDisplaySize(photo), alt: labels[i],
-    srcSet: photoWidths(photo).map(width => ({ src: photoUrl(photo, width, 85), width, height: Math.round(width * photo.height / photo.width) })),
+    src: photoUrl(photo, 1920), ...photoDisplaySize(photo), alt: labels[i],
+    srcSet: photoWidths(photo).map(width => ({ src: photoUrl(photo, width), width, height: Math.round(width * photo.height / photo.width) })),
     description: [photo.author || author ? `${copy.author}: ${photo.author || author}` : "", `${i + 1} ${copy.counter} ${total}`].filter(Boolean).join(" · "),
   })), [photos, labels, author, copy.author, copy.counter, total]);
   useEffect(() => {

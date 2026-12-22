@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
-import { getAlbums, getVideoList } from "@/lib/gallery/server";
+import { getGallerySitemap } from "@/lib/gallery/server";
 import { photoUrl } from "@/lib/gallery/images";
-import { ALBUM_BATCH_SIZE, galleryPath, localize, videoPath } from "@/lib/gallery/types";
+import { galleryPath, localize, videoPath } from "@/lib/gallery/types";
 import {
   SITE_URL,
   languageAlternates,
@@ -30,25 +30,6 @@ function entries(
 // Wpisy „video” trafiają do pliku bez zmian, dlatego znaki specjalne XML zamieniamy sami.
 const xml = (value: string) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-async function albumSlugs() {
-  const albums: { slug: string; updatedAt: string }[] = [];
-  try {
-    for (let offset = 0; ; offset += ALBUM_BATCH_SIZE) {
-      const { items, total } = await getAlbums(undefined, offset);
-      for (const item of items) {
-        // Filmy i albumy bez adresu nie mają własnej strony.
-        if ("slug" in item && typeof item.slug === "string" && item.slug) {
-          albums.push({ slug: item.slug, updatedAt: item._updatedAt });
-        }
-      }
-      if (!items.length || offset + ALBUM_BATCH_SIZE >= total) break;
-    }
-  } catch {
-    // Galeria chwilowo niedostępna: mapa zawiera wtedy tylko strony stałe.
-  }
-  return albums;
-}
-
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages = seoPages.flatMap((page) =>
     entries((locale) => pageUrl(locale, page), {
@@ -62,7 +43,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   });
 
-  const albums = (await albumSlugs()).flatMap(({ slug, updatedAt }) =>
+  const media = await getGallerySitemap(revalidate);
+  const albums = media.albums.flatMap(({ slug, updatedAt }) =>
     entries((locale) => `${SITE_URL}${galleryPath(locale)}/${slug}`, {
       changeFrequency: "monthly",
       priority: 0.5,
@@ -71,7 +53,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   );
 
   // Każdy film ma własną stronę; wpis „video” mówi Google, co jest na niej do obejrzenia.
-  const films = (await getVideoList().catch(() => [])).flatMap((video) => {
+  const films = media.films.flatMap((video) => {
     const languages = languageAlternates((locale) => `${SITE_URL}${videoPath(locale, video._id)}`);
     return seoLocales.map((locale) => ({
       url: `${SITE_URL}${videoPath(locale, video._id)}`,
@@ -81,9 +63,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: video._updatedAt,
       videos: [{
         title: xml(localize(video.title, locale).slice(0, 100)),
-        thumbnail_loc: xml(photoUrl(video.cover, 1280, 85)),
+        thumbnail_loc: xml(new URL(photoUrl(video.cover, 1280), SITE_URL).href),
         description: xml((localize(video.description, locale) || localize(video.title, locale)).slice(0, 2000)),
-        content_loc: xml(video.video.url),
+        content_loc: xml(new URL(video.video.url, SITE_URL).href),
         ...(video.duration ? { duration: Math.round(video.duration) } : {}),
         publication_date: video.date ? `${video.date}T12:00:00+01:00` : video._createdAt,
       }],

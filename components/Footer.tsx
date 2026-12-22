@@ -24,6 +24,15 @@ const COOKIE_SETTINGS: Record<StoryLanguage, string> = {
   IT: "Impostazioni dei cookie",
 };
 
+const MATERIAL_RIGHTS: Record<StoryLanguage, string> = {
+  PL: "W sprawie praw do wykorzystania tekstów, zdjęć i nagrań prosimy o kontakt.",
+  EN: "Please contact us about rights to use the texts, photos and recordings.",
+  DE: "Bei Fragen zu den Nutzungsrechten an Texten, Fotos und Aufnahmen kontaktieren Sie uns bitte.",
+  FR: "Contactez-nous au sujet des droits d’utilisation des textes, photos et enregistrements.",
+  IT: "Per i diritti di utilizzo di testi, foto e registrazioni, contattaci.",
+  ES: "Para consultar los derechos de uso de los textos, las fotos y las grabaciones, ponte en contacto con nosotros.",
+};
+
 // ==========================================================
 // FOOTER - ALAUDIS
 // ==========================================================
@@ -333,6 +342,12 @@ export default function Footer() {
             {COOKIE_SETTINGS[language]}
           </button>
         </div>
+        <Link
+          href={`${langPrefix}/kontakt`}
+          className="max-w-2xl text-sm leading-6 text-white/72 underline-offset-4 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+        >
+          {MATERIAL_RIGHTS[language]}
+        </Link>
       </div>
     </footer>
   );

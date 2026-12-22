@@ -1,3 +1,4 @@
+import FilmMark from "@/components/gallery/FilmMark";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -7,18 +8,13 @@ import { galleryIsProduction } from "@/lib/gallery/config";
 import { galleryCopy } from "@/lib/gallery/i18n";
 import { galleryLocales, galleryPath, galleryFilters, isGalleryFilter, localize, videoPath, type GalleryLocale, type VideoPageData } from "@/lib/gallery/types";
 import { photoUrl } from "@/lib/gallery/images";
-import { gallerySeo, metaDescription } from "@/lib/gallery/seo";
+import { albumTitle, gallerySeo, metaDescription } from "@/lib/gallery/seo";
 import type { GalleryPhoto } from "@/lib/gallery/types";
 import GalleryHeader from "./GalleryHeader";
 import AlbumCards from "./AlbumCards";
 import AlbumPhotos from "./AlbumPhotos";
 import GalleryImage from "./GalleryImage";
 import styles from "./Gallery.module.css";
-
-function Unavailable({ locale }: { locale: GalleryLocale }) {
-  const copy = galleryCopy[locale];
-  return <main className={styles.page} lang={locale}><GalleryHeader locale={locale} /><div className={styles.unavailable}><p className={styles.eyebrow}>{copy.eyebrow}</p><h1>{copy.unavailable}</h1><Link className={styles.button} href={galleryPath(locale)} prefetch={false}>{copy.tryAgain}</Link></div></main>;
-}
 
 // Podgląd linku (Facebook, WhatsApp, LinkedIn): wspólne pola dla galerii i albumów.
 function shareData(locale: GalleryLocale, title: string, description: string, url: string, image: { url: string; width: number; height: number; alt: string }) {
@@ -34,10 +30,8 @@ function shareData(locale: GalleryLocale, title: string, description: string, ur
 
 // Okładka albumu przycięta do formatu podglądu linku (1200 × 630).
 function shareImage(photo: GalleryPhoto) {
-  if (photo.url.startsWith("/")) return photoUrl(photo, 1200, 85);
-  const url = new URL(photoUrl(photo, 1200, 85));
-  url.searchParams.set("w", "1200"); url.searchParams.set("h", "630"); url.searchParams.set("fit", "crop");
-  return url.toString();
+  const preview = photo.url.startsWith("/media/photo/") ? photo.url + "?share=1" : photoUrl(photo, 1200);
+  return new URL(preview, galleryOrigin()).href;
 }
 
 export function galleryMetadata(locale: GalleryLocale): Metadata {
@@ -64,10 +58,10 @@ function galleryAlternates(locale: GalleryLocale, slug?: string) {
 export async function galleryAlbumMetadata(locale: GalleryLocale, params: Promise<{ slug: string }>): Promise<Metadata> {
   const { slug } = await params;
   if (!/^[a-z0-9-]{1,96}$/.test(slug)) return galleryMetadata(locale);
-  const album = await getAlbum(slug).catch(() => null);
+  const album = await getAlbum(slug);
   if (!album) return galleryMetadata(locale);
   const name = localize(album.title, locale);
-  const title = `${localize(album.seoTitle, locale) || `${name} – ${gallerySeo[locale].photos}`} | ALAUDIS`;
+  const title = albumTitle(locale, name, localize(album.seoTitle, locale));
   // Opis albumu złożony z samej nazwy nic nie mówi: wtedy bierzemy opis całej galerii.
   const own = localize(album.seoDescription, locale) || localize(album.description, locale);
   const description = metaDescription(own.trim().length > 40 ? own : `${name}. ${gallerySeo[locale].description}`);
@@ -95,8 +89,7 @@ export async function GalleryIndexPage({ locale, searchParams }: { locale: Galle
   const { dzial } = await searchParams;
   const category = dzial && isGalleryFilter(dzial) ? dzial : undefined;
   const copy = galleryCopy[locale];
-  const data = await getAlbums(category).catch(() => null);
-  if (!data) return <Unavailable locale={locale} />;
+  const data = await getAlbums(category);
   const indexData = {
     "@context": "https://schema.org",
     "@graph": [
@@ -119,21 +112,20 @@ export async function GalleryIndexPage({ locale, searchParams }: { locale: Galle
 export async function GalleryAlbumPage({ locale, params }: { locale: GalleryLocale; params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   if (!/^[a-z0-9-]{1,96}$/.test(slug)) notFound();
-  const result = await getAlbum(slug).then(album => ({ album, failed: false })).catch(() => ({ album: null, failed: true }));
-  if (result.failed) return <Unavailable locale={locale} />;
-  if (!result.album) notFound();
-  const album = result.album;
+  const album = await getAlbum(slug);
+  if (!album) notFound();
+  const description = localize(album.description, locale);
   const origin = galleryOrigin();
   const albumUrl = new URL(`${galleryPath(locale)}/${album.slug}`, origin).href;
   const imageData = {
     "@context": "https://schema.org", "@type": "ImageGallery", url: albumUrl, inLanguage: locale,
-    name: localize(album.title, locale), description: localize(album.description, locale) || undefined,
+    name: localize(album.title, locale), description: description || undefined,
     publisher: { "@id": "https://alaudis.eu/#organization" },
     breadcrumb: breadcrumbs(locale, { name: localize(album.title, locale), url: albumUrl }),
-    primaryImageOfPage: new URL(photoUrl(album.cover, 1920, 85), origin).href,
+    primaryImageOfPage: new URL(photoUrl(album.cover, 1920), origin).href,
     image: album.photos.map(photo => ({
       "@type": "ImageObject",
-      contentUrl: new URL(photoUrl(photo, 1920, 85), origin).href,
+      contentUrl: new URL(photoUrl(photo, 1920), origin).href,
       thumbnailUrl: new URL(photoUrl(photo, 640), origin).href,
       name: localize(photo.caption, locale) || localize(photo.alt, locale) || localize(album.title, locale),
       description: localize(photo.seoDescription, locale) || localize(photo.alt, locale) || undefined,
@@ -146,7 +138,10 @@ export async function GalleryAlbumPage({ locale, params }: { locale: GalleryLoca
     <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(imageData)} />
     <GalleryHeader locale={locale} slug={slug} />
     <div className={styles.content}>
-      <h1 className="sr-only">{localize(album.title, locale)}</h1>
+      <div className={styles.albumIntro}>
+        <h1>{localize(album.title, locale)}</h1>
+        {description && <p className={styles.filmText}>{description}</p>}
+      </div>
       <AlbumPhotos key={`${album._id}-${album._updatedAt}`} album={album} locale={locale} />
     </div><Footer />
   </main>;
@@ -180,7 +175,7 @@ const clock = (seconds: number) => `${Math.floor(Math.round(seconds) / 60)}:${St
 
 export async function galleryVideoMetadata(locale: GalleryLocale, params: Promise<{ slug: string }>): Promise<Metadata> {
   const { slug } = await params;
-  const video = /^[a-z0-9-]{1,96}$/.test(slug) ? await getVideo(slug).catch(() => null) : null;
+  const video = /^[a-z0-9-]{1,96}$/.test(slug) ? await getVideo(slug) : null;
   if (!video) return galleryMetadata(locale);
   const title = videoTitle(video, locale);
   const description = videoDescription(video, locale);
@@ -188,17 +183,15 @@ export async function galleryVideoMetadata(locale: GalleryLocale, params: Promis
   const share = shareData(locale, title, description, alternates.canonical, { url: shareImage(video.cover), width: 1200, height: 630, alt: localize(video.cover.alt, locale) || localize(video.title, locale) });
   return {
     ...galleryMetadata(locale), alternates, title, description, ...share,
-    openGraph: { ...share.openGraph, type: "video.other", videos: [{ url: video.video.url, type: video.video.mimeType, width: video.cover.width, height: video.cover.height }] },
+    openGraph: { ...share.openGraph, type: "video.other", videos: [{ url: new URL(video.video.url, galleryOrigin()).href, type: video.video.mimeType, width: video.cover.width, height: video.cover.height }] },
   };
 }
 
 export async function GalleryVideoPage({ locale, params }: { locale: GalleryLocale; params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   if (!/^[a-z0-9-]{1,96}$/.test(slug)) notFound();
-  const result = await Promise.all([getVideo(slug), getVideoList()]).then(([video, list]) => ({ video, list, failed: false })).catch(() => ({ video: null, list: [], failed: true }));
-  if (result.failed) return <Unavailable locale={locale} />;
-  if (!result.video) notFound();
-  const video = result.video;
+  const [video, list] = await Promise.all([getVideo(slug), getVideoList().catch(() => [])]);
+  if (!video) notFound();
   const text = gallerySeo[locale];
   const origin = galleryOrigin();
   const url = new URL(videoPath(locale, video._id), origin).href;
@@ -209,7 +202,7 @@ export async function GalleryVideoPage({ locale, params }: { locale: GalleryLoca
   const recorded = video.date ? new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${video.date}T00:00:00Z`)) : "";
   const portrait = video.cover.height > video.cover.width;
   // Kolejne filmy po bieżącym (lista zawija się na początek), więc każdy film ma do siebie odnośniki.
-  const sameSection = result.list.filter(item => item.section === video.section);
+  const sameSection = list.filter(item => item.section === video.section);
   const position = sameSection.findIndex(item => item._id === video._id);
   const more = [...sameSection.slice(position + 1), ...sameSection.slice(0, Math.max(position, 0))].slice(0, 6);
   const videoData = {
@@ -217,9 +210,9 @@ export async function GalleryVideoPage({ locale, params }: { locale: GalleryLoca
     "@graph": [
       {
         "@type": "VideoObject", "@id": `${url}#video`, url, name: title, description: description || videoDescription(video, locale),
-        thumbnailUrl: [shareImage(video.cover), photoUrl(video.cover, 1920, 85)],
+        thumbnailUrl: [shareImage(video.cover), new URL(photoUrl(video.cover, 1920), origin).href],
         uploadDate: video.date ? `${video.date}T12:00:00+01:00` : video._createdAt,
-        contentUrl: video.video.url, encodingFormat: video.video.mimeType,
+        contentUrl: new URL(video.video.url, origin).href, encodingFormat: video.video.mimeType,
         duration: video.duration ? isoDuration(video.duration) : undefined,
         width: video.cover.width, height: video.cover.height, inLanguage: locale,
         contentLocation: video.location ? { "@type": "Place", name: video.location } : undefined,
@@ -237,11 +230,12 @@ export async function GalleryVideoPage({ locale, params }: { locale: GalleryLoca
         <Link href={galleryPath(locale)} prefetch={false}>{text.gallery}</Link><span aria-hidden="true">›</span>
         <Link href={sectionHref} prefetch={false}>{craft ? text.craft : text.films}</Link>
       </nav>
-      <div className={`${styles.filmPlayer} ${portrait ? styles.filmPortrait : ""}`} style={{ aspectRatio: `${video.cover.width} / ${video.cover.height}` }}>
+      <div className={`relative ${styles.filmPlayer} ${portrait ? styles.filmPortrait : ""}`} style={{ aspectRatio: `${video.cover.width} / ${video.cover.height}` }}>
         {/* Filmy z produkcji startują wyciszone, tak jak na stronie Rzemiosło; dźwięk można włączyć w odtwarzaczu. */}
-        <video controls playsInline muted={craft} preload="metadata" poster={photoUrl(video.cover, 1920, 85)} aria-label={title}>
+        <video controls controlsList="nodownload" playsInline muted={craft} preload="metadata" poster={photoUrl(video.cover, 1920)} aria-label={title}>
           <source src={video.video.url} type={video.video.mimeType} />
         </video>
+        <FilmMark src={video.video.url} />
       </div>
       <header className={styles.filmInfo}>
         <p className={styles.eyebrow}>{[craft ? text.craft : galleryCopy[locale].sound, video.location, video.duration ? clock(video.duration) : ""].filter(Boolean).join(" · ")}</p>

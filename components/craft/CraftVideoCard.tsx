@@ -9,6 +9,7 @@
 // pełnego ekranu i strzałką powrotu.
 // ==========================================================
 
+import FilmMark from "@/components/gallery/FilmMark";
 import { useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import type { GalleryLocale, GalleryVideo } from "@/lib/gallery/types";
@@ -68,7 +69,7 @@ export default function CraftVideoCard({ video, index, total, fullscreenLabel, l
     _id: video.src, _updatedAt: "", category: "video",
     title: { pl: video.title, [locale]: video.title }, description: { pl: video.text, [locale]: video.text },
     cover: { _key: "poster", url: video.posterSource ?? craftPoster(video.src), width: 2560, height: 1440, caption: {}, alt: { pl: video.title, [locale]: video.title } },
-    video: { url: video.src, mimeType: "video/mp4" },
+    video: { url: video.src, mimeType: video.mimeType ?? "video/mp4" },
   };
 
   return (
@@ -86,6 +87,7 @@ export default function CraftVideoCard({ video, index, total, fullscreenLabel, l
         aria-label={video.title}
         className="absolute inset-0 -z-10 h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
       />
+      <FilmMark src={video.src} />
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-black/40 via-transparent to-black/70" />
 
       <p className="px-7 pt-7 text-[11px] uppercase tracking-[0.3em] text-white/92 sm:px-9 sm:pt-9">
